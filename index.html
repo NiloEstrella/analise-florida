@@ -1470,6 +1470,17 @@ select.form-select,select{background-repeat:no-repeat !important; background-pos
 .program-card-hint{color:var(--gold2) !important}
 .program-card-index{color:var(--gold2)}
 .carousel-btn,.program-carousel-btn{background:#FFFDF8; border:1px solid var(--line); color:var(--ink)}
+
+/* Carrossel de programas: sem números, texto legível no tema claro */
+.program-card-index{display:none !important}
+#programs .program-carousel-shell .prog-title{color:var(--ink) !important}
+#programs .program-carousel-shell .prog-desc{color:var(--ink-dim) !important}
+#programs .program-carousel-shell .prog-features li{color:var(--ink-dim) !important}
+#programs .program-carousel-shell .prog-features li::before{border-color:var(--gold); box-shadow:none}
+#programs .program-card-hint{color:var(--gold2) !important}
+#programs .program-art{color:var(--gold) !important}
+#programs .program-art-svg{filter:none !important}
+#programs .program-ring-item.is-active .program-face-front{border-color:var(--gold)}
 </style>
 </head>
 <body>
