@@ -88,7 +88,7 @@
   <link rel="apple-touch-icon" href="/assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root{
       --bg:#070F1D; --bg-2:#0c1728; --paper:#ffffff; --ink:#141d29; --ink-soft:#4c5866;
@@ -159,7 +159,46 @@
       .footer-right{text-align:left}
       .footer-ehl img{margin-left:0}
     }
-  </style>
+  
+/* Identidade clara editorial 2026-12-19 */
+:root{
+  --bg:#FAF6EF; --bg-2:#F3EBDC; --bg-3:#EFE6D4;
+  --navy:#FAF6EF; --navy2:#F3EBDC; --navy3:#FFFDF8; --navy4:#EFE6D4;
+  --paper:#FFFDF8; --paper-line:#DDD2BE; --card:#FFFDF8;
+  --ink:#14342B; --ink-soft:#4A5A52; --ink-dim:#4A5A52; --ink-faint:#6B7A70;
+  --muted:#6B7A70; --line:#DDD2BE;
+  --gold:#B85C38; --gold-2:#9A4A2C; --gold2:#9A4A2C; --gold3:#7A3B22;
+  --teal:#52796F;
+  --font-display:'Fraunces',Georgia,serif;
+  --font-body:'Public Sans',ui-sans-serif,system-ui,sans-serif;
+  --font-h:'Fraunces',Georgia,serif;
+  --font-b:'Public Sans',ui-sans-serif,system-ui,sans-serif;
+}
+body{background:#FAF6EF !important; color:#14342B}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif; color:#14342B; font-weight:600}
+p,li{color:#4A5A52}
+a{color:#9A4A2C}
+header,.site-header,.topbar{background:rgba(250,246,239,.96) !important; border-bottom:1px solid #DDD2BE}
+footer,.site-footer{background:#14342B !important; color:#E9E2D0}
+footer p,footer li,footer a{color:rgba(233,226,208,.8)}
+footer h2,footer h3,footer h4{color:#E0A583}
+.btn,.cta,.button,a.btn{background:#B85C38 !important; color:#FFFDF8 !important; border-radius:4px}
+.card,.faq-item,.program-card{background:#FFFDF8; border:1px solid #DDD2BE}
+input,select,textarea{background:#FFFFFF !important; color:#14342B !important; border:1px solid #DDD2BE !important}
+::selection{background:rgba(184,92,56,.25)}
+
+/* Identidade clara: contraste de texto */
+body p,body li{color:#4A5A52 !important}
+body h1,body h2,body h3,body h4{color:#14342B !important}
+footer p,footer li,footer a,.site-footer p,.site-footer li,.site-footer a{color:rgba(233,226,208,.82) !important}
+footer h2,footer h3,footer h4,.site-footer h2,.site-footer h3,.site-footer h4{color:#E0A583 !important}
+header img,.site-header img,.brand img,.logo img{filter:brightness(0) sepia(1) saturate(2.2) hue-rotate(95deg) brightness(.32)}
+footer img,.site-footer img{filter:none}
+.brand-name,.brand-text,.logo-text,.site-title{color:#14342B !important}
+.lead,.hero-sub,.subtitle,.intro{color:#4A5A52 !important}
+strong{color:#14342B}
+footer strong{color:#FAF6EF}
+</style>
 </head>
 <body>
   <header class="top">
@@ -293,5 +332,17 @@
       </div>
     </div>
   </footer>
+<style>
+/* Identidade clara: camada final */
+:root{--bg:#FAF6EF;--bg-2:#F3EBDC;--gold:#B85C38;--gold-2:#9A4A2C;--ink:#14342B;--ink-soft:#4A5A52;--muted:#6B7A70;--line:#DDD2BE;--font-display:'Fraunces',Georgia,serif;--font-body:'Public Sans',ui-sans-serif,system-ui,sans-serif}
+body{background:#FAF6EF !important;color:#14342B;font-family:'Public Sans',ui-sans-serif,system-ui,sans-serif}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif !important;color:#14342B !important}
+header a,nav a{color:#4A5A52 !important}
+header a.btn,header .btn,nav a.btn{color:#FFFDF8 !important}
+.brand-copy,.brand-copy *,header .brand *{color:#14342B !important}
+.eyebrow{color:#9A4A2C !important}
+.eyebrow::before{background:#B85C38 !important}
+footer a,footer p,footer li{color:rgba(233,226,208,.82) !important}
+</style>
 </body>
 </html>
