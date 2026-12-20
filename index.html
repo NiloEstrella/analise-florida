@@ -45,7 +45,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     "postalCode": "34787",
     "addressCountry": "US"
   },
-  "areaServed": "Central Florida",
+  "areaServed": "Florida",
   "parentOrganization": { "@type": "Organization", "name": "Acrisure Mortgage" }
 }
 </script>
@@ -53,7 +53,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="shortcut icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ════════════════════════════════════════════════════════════════
    TEMA "ANALISE" APLICADO À INDEX
@@ -1357,6 +1357,119 @@ html.i18n-loading::after{content:""; position:fixed; inset:0; background:var(--n
   .step-count{white-space:nowrap; font-size:.76rem; letter-spacing:0}
   .btn-next,.btn-back,.btn-submit{padding:.8rem 1rem; font-size:.9rem}
 }
+
+/* Identidade clara editorial 2026-12-19: areia, verde escuro, terracota */
+:root{
+  --navy:#FAF6EF; --navy2:#F3EBDC; --navy3:#FFFDF8; --navy4:#EFE6D4;
+  --gold:#B85C38; --gold2:#9A4A2C; --gold3:#7A3B22;
+  --teal:#52796F;
+  --ink:#14342B; --ink-dim:#4A5A52; --ink-faint:#6B7A70;
+  --line:#DDD2BE; --glass:#FFFDF8;
+  --font-h:'Fraunces',Georgia,serif;
+  --font-b:'Public Sans',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+body{background:var(--navy); color:var(--ink)}
+h1,h2,h3,h4{font-weight:600; letter-spacing:0}
+::selection{background:rgba(184,92,56,.25); color:var(--ink)}
+::-webkit-scrollbar-track{background:var(--navy2)}
+::-webkit-scrollbar-thumb{background:rgba(184,92,56,.45); border-color:var(--navy2)}
+.bg,.orb-a,.orb-b,.hero-glow,.hero-glow2,.hero-bg-grid{display:none !important}
+.hero-bg-img{opacity:.16}
+#navbar{background:rgba(250,246,239,.96); border-bottom:1px solid var(--line); backdrop-filter:blur(8px)}
+.logo-text{color:var(--ink)}
+.logo-sub{color:var(--ink-faint)}
+.nav-links a{color:var(--ink-dim)}
+.nav-links a:hover{color:var(--ink)}
+.lang-btn{background:#FFFDF8; border-color:var(--line); color:var(--ink)}
+.lang-btn:hover{border-color:var(--gold); background:#FFFDF8}
+.lang-menu{background:#FFFDF8; border-color:var(--line); box-shadow:0 18px 40px rgba(20,52,43,.14)}
+.lang-opt{color:var(--ink-dim)}
+.lang-opt:hover{background:#F3EBDC; color:var(--ink)}
+.lang-opt[aria-checked="true"]{color:var(--gold2); background:#F3EBDC}
+.nav-cta,.btn-primary,.prog-cta,.btn-next,.btn-submit{background:var(--gold); color:#FFFDF8; border-radius:4px; box-shadow:none}
+.nav-cta:hover,.btn-primary:hover,.prog-cta:hover,.btn-next:hover,.btn-submit:hover{background:var(--gold2); box-shadow:0 12px 28px rgba(184,92,56,.28)}
+.btn-primary::after,.prog-cta::after,.nav-cta::after,.btn-next::after{filter:invert(1)}
+.btn-outline{color:var(--ink); border-color:var(--ink); background:transparent; border-radius:4px}
+.btn-outline:hover{border-color:var(--gold); color:var(--gold2); background:rgba(184,92,56,.06)}
+.btn-outline::after{filter:invert(.15) sepia(1) saturate(3) hue-rotate(90deg)}
+.btn-portal{border-color:var(--gold); color:var(--gold2); border-radius:4px}
+.btn-portal:hover{background:rgba(184,92,56,.08)}
+.hero-badge{background:#FFFDF8; border:1px solid var(--line); color:var(--ink-dim)}
+.hero-title{color:var(--ink); font-weight:600}
+.hero-title em{font-style:italic; background:none; -webkit-text-fill-color:var(--gold); color:var(--gold)}
+.hero-sub{color:var(--ink-dim)}
+.hero-stats .stat-num,.stat-num{color:var(--ink)}
+.hero-rate-card,.hero-contact-card,.why-card,.prog-card,.calc-controls,.calc-result,.test-card,.contact-form-card,.app-form-card{
+  background:#FFFDF8; border:1px solid var(--line); border-radius:6px; box-shadow:0 10px 30px rgba(20,52,43,.06)}
+.why-card:hover,.prog-card:hover{border-color:var(--gold); box-shadow:0 16px 36px rgba(20,52,43,.10)}
+.section-tag{color:var(--gold2)}
+.section-title{color:var(--ink)}
+.why-title,.prog-title{color:var(--ink)}
+.prog-features li{color:var(--ink-dim)}
+.prog-features li::before{color:var(--gold)}
+.rate-tabs{background:#F3EBDC; border-color:var(--line)}
+.rate-tab{color:var(--ink-dim)}
+.rate-tab.active{background:#FFFDF8; color:var(--ink)}
+.input-prefix,.input-suffix,.form-input,.form-select,textarea.form-input{background:#FFFFFF; border:1px solid var(--line); color:var(--ink)}
+.form-input:focus,.form-select:focus{border-color:var(--gold); box-shadow:0 0 0 3px rgba(184,92,56,.16)}
+.form-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23B85C38' stroke-width='2'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5'/%3E%3C/svg%3E")}
+.input-prefix span,.input-suffix span{color:var(--gold2)}
+input::placeholder,textarea::placeholder{color:var(--ink-faint)}
+.test-quote{color:var(--ink); font-family:var(--font-h); font-style:italic; font-size:1.08rem}
+.test-name{color:var(--ink)}
+.test-location{color:var(--ink-faint)}
+.test-stars{color:var(--gold)}
+.test-avatar{background:var(--ink); color:#FAF6EF}
+footer{background:#14342B; border-top:none; color:#E9E2D0}
+.footer-brand p{color:rgba(233,226,208,.72)}
+.footer-col h4{color:#E0A583}
+.footer-col a{color:rgba(233,226,208,.78)}
+.footer-col a:hover{color:#FFFFFF}
+.footer-legal{color:rgba(233,226,208,.55)}
+.footer-copy{color:rgba(233,226,208,.65)}
+.footer-bottom{border-top-color:rgba(233,226,208,.18)}
+.step-dot{background:#FFFDF8; border-color:var(--line); color:var(--ink-dim)}
+.step-dot.active,.step-dot.done{background:var(--gold); border-color:var(--gold); color:#FFFDF8}
+.radio-option{background:#FFFFFF; border-color:var(--line); color:var(--ink-dim)}
+.radio-option:has(input:checked){border-color:var(--gold); background:rgba(184,92,56,.06); color:var(--ink)}
+.ci-val{color:var(--ink)}
+.ci-label{color:var(--ink-faint)}
+
+/* Identidade clara: ajustes de contraste */
+.hero-title,.hero-sub,.stat-num,.stat-label{text-shadow:none}
+.stat-label{color:var(--ink-faint)}
+.hrc-name{color:var(--ink)}
+.logo-img{filter:brightness(0) sepia(1) saturate(2.2) hue-rotate(95deg) brightness(.32)}
+.logo-text,.logo-text *{color:var(--ink) !important; background:none !important; -webkit-text-fill-color:var(--ink) !important}
+footer .logo-text,footer .logo-text *{color:#FAF6EF !important; -webkit-text-fill-color:#FAF6EF !important}
+footer .logo-img{filter:none}
+.hero-bg-img{opacity:.10}
+.btn-outline::after{filter:brightness(0) sepia(1) saturate(4) hue-rotate(-18deg) brightness(.62)}
+.hrc-ehl,.ehl-text{color:var(--gold2)}
+
+/* Identidade clara: correções finais */
+#navbar{box-shadow:0 6px 24px rgba(20,52,43,.08)}
+.why-card h3,.why-card .why-title{color:var(--ink)}
+.why-card li,.why-card p{color:var(--ink-dim)}
+select.form-select,select{background-repeat:no-repeat !important; background-position:right 1rem center !important; background-size:12px 8px !important}
+.calc-apply-btn,.calc-apply-btn .btn-primary{color:#FFFDF8 !important}
+.btn-next,.btn-submit{color:#FFFDF8 !important}
+
+/* Identidade clara: showcase */
+.showcase-card{background:#FFFDF8; border:1px solid var(--line); box-shadow:0 10px 30px rgba(20,52,43,.06)}
+.showcase-card-title{color:var(--ink)}
+.showcase-card-desc{color:var(--ink-dim)}
+.showcase-features li{color:var(--ink-dim)}
+.showcase-quote-box{background:#14342B; border:1px solid #14342B}
+.showcase-quote-p{color:#FAF6EF}
+.showcase-quote-author{color:#E0A583}
+.showcase-quote-role{color:rgba(233,226,208,.75)}
+
+/* Identidade clara: carrossel de programas */
+.prog-card .prog-title,.program-face .prog-title{color:var(--ink) !important}
+.program-card-hint{color:var(--gold2) !important}
+.program-card-index{color:var(--gold2)}
+.carousel-btn,.program-carousel-btn{background:#FFFDF8; border:1px solid var(--line); color:var(--ink)}
 </style>
 </head>
 <body>
@@ -1536,7 +1649,7 @@ html.i18n-loading::after{content:""; position:fixed; inset:0; background:var(--n
             </span>
             <span class="why-face why-face-back" aria-hidden="true">
               <span class="why-num">01</span>
-              <span class="why-desc">Deep knowledge of the Central Florida market, local builders, and community programs others miss.</span>
+              <span class="why-desc">Deep knowledge of the Florida market, local builders, and community programs others miss.</span>
               <span class="why-card-hint">Click to return</span>
             </span>
           </span>
@@ -1640,7 +1753,7 @@ html.i18n-loading::after{content:""; position:fixed; inset:0; background:var(--n
     <div class="section-header centered fade-up">
       <span class="section-tag">Strategic Advisory</span>
       <h2 class="section-title">Where Technical Precision Meets Concierge Service</h2>
-      <p class="section-sub">Combining Acrisure Mortgage's national strength with dedicated personal mortgage guidance in Central Florida.</p>
+      <p class="section-sub">Combining Acrisure Mortgage's national strength with dedicated personal mortgage guidance in Florida.</p>
     </div>
 
     <div class="showcase-grid fade-up">
@@ -1674,7 +1787,7 @@ html.i18n-loading::after{content:""; position:fixed; inset:0; background:var(--n
           <p class="showcase-card-desc">Complete peace of mind from initial consultation to keys in hand for your Florida home, with personal guidance in your preferred language.</p>
           <ul class="showcase-features">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Trilingual Support (PT · EN · ES)</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Central Florida Market Specialist</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Florida Market Specialist</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Direct Line with Nilo Estrella</span></li>
           </ul>
         </div>
@@ -2458,7 +2571,7 @@ html.i18n-loading::after{content:""; position:fixed; inset:0; background:var(--n
             <span class="logo-sub">Acrisure Mortgage</span>
           </span>
         </a>
-        <p>Team Estrella, mortgage experts serving Central Florida in Portuguese, English and Spanish. Nilo Estrella, NMLS #2802165 · Acrisure Mortgage, LLC, NMLS #152859 · Licensed in FL.</p>
+        <p>Team Estrella, mortgage experts serving Florida in Portuguese, English and Spanish. Nilo Estrella, NMLS #2802165 · Acrisure Mortgage, LLC, NMLS #152859 · Licensed in FL.</p>
         <div class="footer-social">
           <a class="soc-btn" href="https://www.facebook.com/nilo.gomes.127" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
@@ -2631,7 +2744,7 @@ const I18N_DICT = {
   "The Difference": "O diferencial",
   "We're not a call center. We're your dedicated local mortgage partner from start to finish.": "Não somos um call center. Somos o seu parceiro local de financiamento imobiliário, do início ao fim.",
   "Local Expertise": "Expertise local",
-  "Deep knowledge of the Central Florida market, local builders, and community programs others miss.": "Conhecimento profundo do mercado da Flórida Central, das construtoras locais e de programas comunitários que outros deixam passar.",
+  "Deep knowledge of the Florida market, local builders, and community programs others miss.": "Conhecimento profundo do mercado da Flórida, das construtoras locais e de programas comunitários que outros deixam passar.",
   "Speed You Can Count On": "Agilidade com que você pode contar",
   "Average close time of 21 days. Pre-approvals in 24 hours. We move as fast as you need.": "Tempo médio de fechamento de 21 dias. Pré-aprovações em 24 horas. Avançamos no ritmo que você precisa.",
   "Transparent Pricing": "Preços transparentes",
@@ -2846,7 +2959,7 @@ const I18N_DICT = {
   "Message": "Mensagem",
   "Tell us more about what you need…": "Conte mais sobre o que você precisa…",
   "Send Message": "Enviar mensagem",
-  "Team Estrella, mortgage experts serving Central Florida in Portuguese, English and Spanish. Nilo Estrella, NMLS #2802165 · Acrisure Mortgage, LLC, NMLS #152859 · Licensed in FL.": "Team Estrella, especialistas em financiamento imobiliário no Centro da Flórida, atendendo em português, inglês e espanhol. Nilo Estrella, NMLS #2802165 · Acrisure Mortgage, LLC, NMLS #152859 · Licenciado na Flórida.",
+  "Team Estrella, mortgage experts serving Florida in Portuguese, English and Spanish. Nilo Estrella, NMLS #2802165 · Acrisure Mortgage, LLC, NMLS #152859 · Licensed in FL.": "Team Estrella, especialistas em financiamento imobiliário na Flórida, atendendo em português, inglês e espanhol. Nilo Estrella, NMLS #2802165 · Acrisure Mortgage, LLC, NMLS #152859 · Licenciado na Flórida.",
   "Conventional Loans": "Empréstimos convencionais",
   "FHA Loans": "Empréstimos FHA",
   "VA Loans": "Empréstimos VA",
@@ -2902,7 +3015,7 @@ const I18N_DICT = {
   "Jumbo 30-Year": "Jumbo 30 anos",
   "Strategic Advisory": "Assessoria Estratégica",
   "Where Technical Precision Meets Concierge Service": "Onde a Precisão Técnica Encontra o Atendimento Exclusivo",
-  "Combining Acrisure Mortgage's national strength with dedicated personal mortgage guidance in Central Florida.": "Unindo a solidez nacional da Acrisure Mortgage à dedicação de uma consultoria personalizada na Flórida Central.",
+  "Combining Acrisure Mortgage's national strength with dedicated personal mortgage guidance in Florida.": "Unindo a solidez nacional da Acrisure Mortgage à dedicação de uma consultoria personalizada na Flórida.",
   "Fintech Precision": "Precisão Fintech",
   "Technical Precision & Analysis": "Precisão e Análise Detalhada",
   "Meticulous loan structuring, comparative simulations, and agile underwriting to secure the most competitive mortgage terms in the US market.": "Estruturação minuciosa de cada dossiê de crédito, simulações comparativas e agilidade no underwriting para garantir as melhores condições de financiamento.",
@@ -2913,7 +3026,7 @@ const I18N_DICT = {
   "Digital Concierge Experience": "Atendimento Concierge Digital",
   "Complete peace of mind from initial consultation to keys in hand for your Florida home, with personal guidance in your preferred language.": "Tranquilidade e segurança da primeira consulta até a entrega das chaves da sua casa na Flórida, com orientação próxima no seu idioma.",
   "Trilingual Support (PT · EN · ES)": "Atendimento Trilíngue (Português · Inglês · Espanhol)",
-  "Central Florida Market Specialist": "Especialista no Mercado da Flórida Central",
+  "Florida Market Specialist": "Especialista no Mercado da Flórida",
   "Direct Line with Nilo Estrella": "Contato Direto com Nilo Estrella",
   "\"We guide you through every step of mortgage financing in the United States, turning your property acquisition into a smooth, transparent, and secure journey.\"": "\"Guiamos você em cada etapa do crédito imobiliário nos Estados Unidos, transformando a aquisição da sua propriedade em um processo ágil, transparente e seguro.\"",
   "· Team Estrella Leader · NMLS #2802165": "· Líder da Team Estrella · NMLS #2802165"
@@ -3000,7 +3113,7 @@ const I18N_DICT = {
   "The Difference": "La diferencia",
   "We're not a call center. We're your dedicated local mortgage partner from start to finish.": "No somos un call center. Somos tu aliado hipotecario local, dedicado de principio a fin.",
   "Local Expertise": "Experiencia local",
-  "Deep knowledge of the Central Florida market, local builders, and community programs others miss.": "Conocimiento profundo del mercado de la Florida Central, los constructores locales y los programas comunitarios que otros pasan por alto.",
+  "Deep knowledge of the Florida market, local builders, and community programs others miss.": "Conocimiento profundo del mercado de la Florida Central, los constructores locales y los programas comunitarios que otros pasan por alto.",
   "Speed You Can Count On": "Rapidez en la que puedes confiar",
   "Average close time of 21 days. Pre-approvals in 24 hours. We move as fast as you need.": "Tiempo promedio de cierre de 21 días. Preaprobaciones en 24 horas. Avanzamos tan rápido como lo necesites.",
   "Transparent Pricing": "Precios transparentes",
@@ -3215,7 +3328,7 @@ const I18N_DICT = {
   "Message": "Mensaje",
   "Tell us more about what you need…": "Cuéntanos más sobre lo que necesitas…",
   "Send Message": "Enviar mensaje",
-  "Team Estrella, mortgage experts serving Central Florida in Portuguese, English and Spanish. Nilo Estrella, NMLS #2802165 · Acrisure Mortgage, LLC, NMLS #152859 · Licensed in FL.": "Team Estrella, expertos en hipotecas en el Centro de la Florida, atendiendo en portugués, inglés y español. Nilo Estrella, NMLS #2802165 · Acrisure Mortgage, LLC, NMLS #152859 · Licenciado en Florida.",
+  "Team Estrella, mortgage experts serving Florida in Portuguese, English and Spanish. Nilo Estrella, NMLS #2802165 · Acrisure Mortgage, LLC, NMLS #152859 · Licensed in FL.": "Team Estrella, expertos en hipotecas en el Centro de la Florida, atendiendo en portugués, inglés y español. Nilo Estrella, NMLS #2802165 · Acrisure Mortgage, LLC, NMLS #152859 · Licenciado en Florida.",
   "Conventional Loans": "Préstamos convencionales",
   "FHA Loans": "Préstamos FHA",
   "VA Loans": "Préstamos VA",
@@ -3271,7 +3384,7 @@ const I18N_DICT = {
   "Jumbo 30-Year": "Jumbo a 30 años",
   "Strategic Advisory": "Asesoría Estratégica",
   "Where Technical Precision Meets Concierge Service": "Donde la Precisión Técnica Encuentra la Atención Exclusiva",
-  "Combining Acrisure Mortgage's national strength with dedicated personal mortgage guidance in Central Florida.": "Uniendo la solidez nacional de Acrisure Mortgage con la dedicación de una consultoría personalizada en Florida Central.",
+  "Combining Acrisure Mortgage's national strength with dedicated personal mortgage guidance in Florida.": "Uniendo la solidez nacional de Acrisure Mortgage con la dedicación de una consultoría personalizada en Florida Central.",
   "Fintech Precision": "Precisión Fintech",
   "Technical Precision & Analysis": "Precisión y Análisis Detallado",
   "Meticulous loan structuring, comparative simulations, and agile underwriting to secure the most competitive mortgage terms in the US market.": "Estructuración minuciosa de cada expediente de crédito, simulaciones comparativas y agilidad en underwriting para asegurar las mejores condiciones.",
@@ -3282,7 +3395,7 @@ const I18N_DICT = {
   "Digital Concierge Experience": "Atención Concierge Digital",
   "Complete peace of mind from initial consultation to keys in hand for your Florida home, with personal guidance in your preferred language.": "Tranquilidad y seguridad desde la primera consulta hasta la entrega de llaves de tu casa en Florida, con asesoría en tu idioma.",
   "Trilingual Support (PT · EN · ES)": "Atención Trilingüe (Español · Inglés · Portugués)",
-  "Central Florida Market Specialist": "Especialista en el Mercado de Florida Central",
+  "Florida Market Specialist": "Especialista en el Mercado de Florida Central",
   "Direct Line with Nilo Estrella": "Contacto Directo con Nilo Estrella",
   "\"We guide you through every step of mortgage financing in the United States, turning your property acquisition into a smooth, transparent, and secure journey.\"": "\"Te guiamos en cada etapa del crédito hipotecario en los Estados Unidos, transformando la adquisición de tu propiedad en un proceso ágil, transparente y seguro.\"",
   "· Team Estrella Leader · NMLS #2802165": "· Líder de Team Estrella · NMLS #2802165"
