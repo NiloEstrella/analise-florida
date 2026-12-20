@@ -1332,6 +1332,31 @@ html.i18n-loading::after{content:""; position:fixed; inset:0; background:var(--n
 }
 .contact-item.link-active:hover .ci-gmail-icon img{transform:scale(1.08)}
 
+
+/* Correção mobile 2026-12-19: sem rolagem horizontal, contato empilhado, passos em uma linha */
+@media(max-width:900px){
+  .contact-grid{grid-template-columns:minmax(0,1fr); gap:1.6rem}
+  .contact-info,.contact-form-card{min-width:0; width:100%}
+}
+@media(max-width:680px){
+  html,body{overflow-x:clip}
+  .section-inner,.hero-inner{padding:0 18px}
+  #navbar{padding:.6rem 12px; gap:.5rem}
+  .logo{gap:10px; flex:1 1 auto; min-width:0}
+  .logo-img{height:42px}
+  .logo-text{font-size:1.05rem}
+  .nav-right{gap:.45rem; flex-shrink:0}
+  .lang-btn{padding:.45rem .55rem}
+  .nav-cta{padding:.5rem .7rem; font-size:.74rem}
+  .hero-title{font-size:clamp(1.9rem,9vw,2.1rem)}
+  .contact-form-card,.app-form-card{padding:1.6rem 1.2rem}
+  .ci-val{overflow-wrap:anywhere}
+  .step-dot{width:34px; height:34px}
+  .step-label{font-size:.68rem; white-space:nowrap; text-align:center}
+  .form-nav{gap:.6rem}
+  .step-count{white-space:nowrap; font-size:.76rem; letter-spacing:0}
+  .btn-next,.btn-back,.btn-submit{padding:.8rem 1rem; font-size:.9rem}
+}
 </style>
 </head>
 <body>
