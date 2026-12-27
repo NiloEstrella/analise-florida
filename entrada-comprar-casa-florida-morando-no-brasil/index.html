@@ -441,7 +441,58 @@ footer strong{color:#FAF6EF}
       </div>
     </section>
 
-    <section class="cta-band">
+    <style>
+.calc-box{background:#FAF6EF;color:#14342B;border:1px solid #DDD2BE;border-radius:16px;padding:28px;margin:0 auto;max-width:880px}
+.calc-box h2{font-family:var(--font-display,Georgia,serif);font-size:clamp(24px,3.2vw,34px);margin:0 0 8px;color:#14342B}
+.calc-box .calc-sub{color:#4A5A52;margin:0 0 18px;max-width:65ch}
+.calc-box label{font-size:13px;font-weight:700;display:block}
+.calc-box input{box-sizing:border-box;width:100%;padding:11px;font-size:16px;border:1px solid #DDD2BE;border-radius:10px;margin-top:5px;background:#FFFDF8;color:#14342B}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.calc-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:16px}
+.calc-card{background:#FFFDF8;border:1px solid #DDD2BE;border-radius:14px;padding:16px}
+.calc-card .pct{font-size:30px;font-family:var(--font-display,Georgia,serif)}
+.calc-card .tag{font-size:12px;color:#B85C38;font-weight:700;margin-bottom:10px}
+.calc-card .k{font-size:13px;color:#4A5A52;margin-top:8px}
+.calc-card .v{font-size:18px;font-weight:700}
+.calc-out{background:#FFFDF8;border:1px solid #DDD2BE;border-radius:14px;padding:16px;margin-top:16px}
+.calc-note{font-size:12px;color:#4A5A52;margin:14px 0 0}
+.calc-cta{margin:14px 0 0;font-size:15px}
+.calc-cta a{color:#9A4A2C;font-weight:700}
+</style>
+<section aria-label="Calculadora de entrada">
+<div class="wrap" style="padding:48px 0">
+<div class="calc-box" id="calculadora-entrada">
+<h2>Quanto de entrada você precisa?</h2>
+<p class="calc-sub">Compare o mínimo de 25% com a faixa que eu geralmente recomendo, 40% a 50%, para um bom retorno. Digite o valor do imóvel e veja os três cenários.</p>
+<label for="calc-entrada-preco">Valor do imóvel (US$)</label>
+<input id="calc-entrada-preco" type="number" value="400000" min="0" step="10000">
+<div class="calc-cards" id="calc-entrada-cards"></div>
+<p class="calc-note">A melhora de taxa é aproximada, cerca de 0,125% para cada 5 pontos percentuais a menos de valor financiado, comparada ao cenário de 25%. Não é cotação nem garantia. O número certo depende da análise e do imóvel.</p>
+<p class="calc-cta"><strong>Quer a conta completa do seu caso?</strong> Faça a <a href="/analise-gratuita">análise gratuita em português</a>, sem compromisso. Eu mesmo reviso as suas respostas.</p>
+</div>
+</div>
+</section>
+<script>
+(function(){
+var fmt=function(v){return v.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});};
+var input=document.getElementById('calc-entrada-preco');
+function render(){
+var p=Math.max(0,Number(input.value)||0);
+var scen=[{d:25,label:'Mínimo exigido',rate:'referência'},{d:40,label:'Faixa recomendada',rate:'aprox. 0,375% menor'},{d:50,label:'Faixa recomendada',rate:'aprox. 0,625% menor'}];
+document.getElementById('calc-entrada-cards').innerHTML=scen.map(function(s){
+var down=p*s.d/100,loan=p-down,ltv=100-s.d;
+return '<div class="calc-card"><div class="pct">'+s.d+'%</div><div class="tag">'+s.label+'</div>'
++'<div class="k">Entrada</div><div class="v">'+fmt(down)+'</div>'
++'<div class="k">Valor financiado</div><div class="v">'+fmt(loan)+'</div>'
++'<div class="k">Percentual financiado</div><div class="v">'+ltv+'%</div>'
++'<div class="k">Taxa aproximada vs 25%</div><div class="v" style="color:#1B4332">'+s.rate+'</div></div>';
+}).join('');
+}
+input.addEventListener('input',render);render();
+})();
+</script>
+
+<section class="cta-band">
       <div class="wrap">
         <h2>Quer o número do seu caso?</h2>
         <p>Faça a <a href="/analise-gratuita" style="color:var(--gold-2);font-weight:600;border-bottom:1px solid rgba(231,185,92,.45)">análise inicial gratuita</a>, em português e sem compromisso. Eu mesmo reviso as suas respostas e te mostro entrada, parcela estimada e custos completos para o seu cenário, antes de você procurar o imóvel.</p>

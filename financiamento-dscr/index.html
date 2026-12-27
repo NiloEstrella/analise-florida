@@ -344,7 +344,68 @@ footer strong{color:#FAF6EF}
       </div>
     </section>
 
-    <section class="cta-band">
+    <style>
+.calc-box{background:#FAF6EF;color:#14342B;border:1px solid #DDD2BE;border-radius:16px;padding:28px;margin:0 auto;max-width:880px}
+.calc-box h2{font-family:var(--font-display,Georgia,serif);font-size:clamp(24px,3.2vw,34px);margin:0 0 8px;color:#14342B}
+.calc-box .calc-sub{color:#4A5A52;margin:0 0 18px;max-width:65ch}
+.calc-box label{font-size:13px;font-weight:700;display:block}
+.calc-box input{box-sizing:border-box;width:100%;padding:11px;font-size:16px;border:1px solid #DDD2BE;border-radius:10px;margin-top:5px;background:#FFFDF8;color:#14342B}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.calc-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:16px}
+.calc-card{background:#FFFDF8;border:1px solid #DDD2BE;border-radius:14px;padding:16px}
+.calc-card .pct{font-size:30px;font-family:var(--font-display,Georgia,serif)}
+.calc-card .tag{font-size:12px;color:#B85C38;font-weight:700;margin-bottom:10px}
+.calc-card .k{font-size:13px;color:#4A5A52;margin-top:8px}
+.calc-card .v{font-size:18px;font-weight:700}
+.calc-out{background:#FFFDF8;border:1px solid #DDD2BE;border-radius:14px;padding:16px;margin-top:16px}
+.calc-note{font-size:12px;color:#4A5A52;margin:14px 0 0}
+.calc-cta{margin:14px 0 0;font-size:15px}
+.calc-cta a{color:#9A4A2C;font-weight:700}
+</style>
+<section aria-label="Calculadora DSCR">
+<div class="wrap" style="padding:48px 0">
+<div class="calc-box" id="calculadora-dscr">
+<h2>O imóvel se paga? Teste o DSCR</h2>
+<p class="calc-sub">No DSCR, o banco olha se o aluguel cobre o custo mensal do imóvel. Acima de 1,0, cobre. Abaixo de 1,0, não cobre. Ajuste os valores para o imóvel que você está olhando.</p>
+<div class="calc-grid">
+<label>Valor do imóvel (US$)<input id="calc-dscr-preco" type="number" value="400000" min="0" step="10000"></label>
+<label>Aluguel mensal esperado (US$)<input id="calc-dscr-aluguel" type="number" value="2500" min="0" step="100"></label>
+<label>Entrada (%)<input id="calc-dscr-entrada" type="number" value="40" min="0" max="90" step="5"></label>
+<label>Taxa anual estimada (%)<input id="calc-dscr-taxa" type="number" value="7.5" min="0" step="0.125"></label>
+<label>Prazo (anos)<input id="calc-dscr-prazo" type="number" value="30" min="5" max="30" step="5"></label>
+<label>Imposto, seguro e HOA por mês (US$, opcional)<input id="calc-dscr-extra" type="number" value="600" min="0" step="50"></label>
+</div>
+<div class="calc-out" id="calc-dscr-out"></div>
+<p class="calc-note">Estimativa educacional, usando faixas de mercado que variam por banco. Não é cotação, não é aprovação e não são as condições de nenhum banco parceiro. Entrada e reservas exigidas variam por banco. O ponto de partida que eu trabalho é passaporte e conta em banco americano, sem visto, sem garantia de elegibilidade. Nenhum dado seu é coletado nesta calculadora.</p>
+<p class="calc-cta"><strong>Quer a conta real de um imóvel?</strong> Faça a <a href="/analise-gratuita">análise gratuita em português</a>, sem compromisso. Eu mesmo reviso as suas respostas.</p>
+</div>
+</div>
+</section>
+<script>
+(function(){
+var fmt=function(v){return v.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});};
+var ids=['calc-dscr-preco','calc-dscr-aluguel','calc-dscr-entrada','calc-dscr-taxa','calc-dscr-prazo','calc-dscr-extra'];
+function val(id){return Math.max(0,Number(document.getElementById(id).value)||0);}
+function render(){
+var price=val('calc-dscr-preco'),rent=val('calc-dscr-aluguel'),down=Math.min(90,val('calc-dscr-entrada'));
+var rate=val('calc-dscr-taxa')/100/12,n=Math.max(1,val('calc-dscr-prazo')*12),extra=val('calc-dscr-extra');
+var loan=price*(1-down/100);
+var pi=rate>0?loan*rate/(1-Math.pow(1+rate,-n)):loan/n;
+var total=pi+extra,ratio=total>0?rent/total:0,ok=ratio>=1;
+document.getElementById('calc-dscr-out').innerHTML=
+'<div class="k" style="font-size:13px;color:#4A5A52">Valor financiado estimado</div><div style="font-size:20px;font-weight:700">'+fmt(loan)+'</div>'
++'<div style="font-size:13px;color:#4A5A52;margin-top:8px">Parcela estimada, principal e juros</div><div style="font-size:20px;font-weight:700">'+fmt(pi)+'<span style="font-size:13px">/mês</span></div>'
++'<div style="font-size:13px;color:#4A5A52;margin-top:8px">Custo mensal total estimado</div><div style="font-size:20px;font-weight:700">'+fmt(total)+'<span style="font-size:13px">/mês</span></div>'
++'<div style="margin-top:14px;padding:14px;border-radius:12px;background:'+(ok?'#E7F0E9':'#F7E8E0')+'">'
++'<div style="font-size:13px;color:#4A5A52">DSCR estimado, aluguel dividido pelo custo</div>'
++'<div style="font-size:34px;font-family:var(--font-display,Georgia,serif);color:'+(ok?'#1B4332':'#9A4A2C')+'">'+ratio.toFixed(2).replace('.',',')+'</div>'
++'<div style="font-size:14px">'+(ok?'Acima de 1,0. Nesta estimativa, o aluguel cobre o custo mensal.':'Abaixo de 1,0. Nesta estimativa, o aluguel não cobre o custo mensal. Entrada maior ou imóvel mais barato mudam essa conta.')+'</div></div>';
+}
+ids.forEach(function(id){document.getElementById(id).addEventListener('input',render);});render();
+})();
+</script>
+
+<section class="cta-band">
       <div class="wrap">
         <h2>Quer saber se o DSCR funciona para o seu caso?</h2>
         <p>Faça a <a href="/analise-gratuita" style="color:var(--gold-2);font-weight:600;border-bottom:1px solid rgba(231,185,92,.45)">análise inicial gratuita</a>, em português e sem compromisso. Eu mesmo reviso as suas respostas e te mostro, com números do seu cenário, se o DSCR é o caminho certo antes de você procurar o imóvel.</p>
