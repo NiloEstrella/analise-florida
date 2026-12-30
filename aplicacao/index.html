@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-PQLJBCM6');
+  </script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formulário de aplicação | Nilo Estrella, Mortgage Broker</title>
+  <meta name="description" content="Formulário inicial de aplicação para financiamento imobiliário na Flórida, com atendimento em português.">
+  <!-- Página de link direto para cliente: fora da busca e fora do sitemap. -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://www.niloestrella.com.br/aplicacao/">
+  <meta name="theme-color" content="#FAF6EF">
+  <link rel="icon" href="/assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --sand:#FAF6EF; --sand-deep:#F3EBDC; --warm-white:#FFFDF8;
+      --green:#14342B; --green-2:#1B4332; --green-soft:#52796F;
+      --terra:#B85C38; --terra-hover:#9A4A2C; --divider:#DDD2BE; --soft:#4A5A52;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--sand);color:var(--green);font-family:"Public Sans",system-ui,sans-serif;line-height:1.55}
+    .wrap{max-width:760px;margin:0 auto;padding:28px 18px 56px}
+    header.top{display:flex;align-items:center;gap:14px;padding:6px 0 22px;border-bottom:1px solid var(--divider);margin-bottom:28px}
+    header.top img{width:54px;height:54px;border-radius:50%;object-fit:cover}
+    header.top .name{font-family:"Fraunces",serif;font-weight:700;font-size:1.15rem;line-height:1.2}
+    header.top .role{color:var(--soft);font-size:.9rem}
+    h1{font-family:"Fraunces",serif;font-size:clamp(1.9rem,5vw,2.6rem);line-height:1.12;margin:0 0 10px}
+    .sub{color:var(--soft);margin:0 0 26px;max-width:56ch}
+    .steps-bar{display:flex;gap:8px;margin:0 0 18px}
+    .step-dot-wrap{flex:1;text-align:center}
+    .step-dot{width:34px;height:34px;margin:0 auto 5px;border-radius:50%;border:1px solid var(--divider);background:var(--warm-white);color:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:700}
+    .step-dot.active{background:var(--green);color:var(--sand);border-color:var(--green)}
+    .step-dot.done{background:var(--green-soft);color:#fff;border-color:var(--green-soft)}
+    .step-label{font-size:.78rem;color:var(--soft)}
+    .step-label.active{color:var(--green);font-weight:700}
+    form.card{background:var(--warm-white);border:1px solid var(--divider);border-radius:16px;padding:26px 22px}
+    .form-step{display:none}
+    .form-step.active{display:block}
+    h2.step-heading{font-family:"Fraunces",serif;font-size:1.45rem;margin:0 0 4px}
+    .step-sub{color:var(--soft);margin:0 0 20px;font-size:.95rem}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    @media(max-width:620px){.grid2{grid-template-columns:1fr}}
+    .group{margin-bottom:16px}
+    label.lab{display:block;font-weight:600;font-size:.92rem;margin-bottom:6px}
+    input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea{
+      width:100%;padding:12px 13px;border:1px solid var(--divider);border-radius:10px;
+      background:#fff;color:var(--green);font:inherit;font-size:1rem}
+    input:focus,select:focus,textarea:focus{outline:2px solid var(--green-soft);outline-offset:1px;border-color:var(--green-soft)}
+    textarea{min-height:96px;resize:vertical}
+    .phone-row{display:flex;gap:8px}
+    .phone-row select{width:132px;flex:none}
+    .prefix{display:flex;align-items:stretch}
+    .prefix span{display:flex;align-items:center;padding:0 12px;border:1px solid var(--divider);border-right:0;border-radius:10px 0 0 10px;background:var(--sand-deep);font-weight:600}
+    .prefix input{border-radius:0 10px 10px 0}
+    .radios{display:flex;flex-wrap:wrap;gap:9px}
+    .radios label{display:flex;align-items:center;gap:8px;border:1px solid var(--divider);border-radius:999px;padding:9px 15px;cursor:pointer;background:#fff;font-size:.95rem}
+    .radios input{accent-color:var(--green-2)}
+    .radios label:has(input:checked){border-color:var(--green);background:var(--sand-deep);font-weight:600}
+    .nav{display:flex;align-items:center;gap:14px;margin-top:24px;flex-wrap:wrap}
+    .count{color:var(--soft);font-size:.88rem;margin-right:auto}
+    button{font:inherit;cursor:pointer;border-radius:999px;padding:12px 24px;font-weight:700}
+    .btn-next,.btn-submit{background:var(--terra);color:#fff;border:1px solid var(--terra)}
+    .btn-next:hover,.btn-submit:hover{background:var(--terra-hover)}
+    .btn-next:disabled,.btn-submit:disabled{opacity:.45;cursor:not-allowed}
+    .btn-back{background:transparent;color:var(--green);border:1px solid var(--divider)}
+    .review{border:1px solid var(--divider);border-radius:12px;padding:16px 18px;margin-bottom:14px;background:var(--sand)}
+    .review h3{margin:0 0 10px;font-size:1rem}
+    .rrow{display:flex;justify-content:space-between;gap:18px;padding:5px 0;border-bottom:1px dashed var(--divider);font-size:.95rem}
+    .rrow:last-child{border-bottom:0}
+    .rrow .rl{color:var(--soft)} .rrow .rv{font-weight:600;text-align:right;word-break:break-word}
+    .consent{display:flex;gap:11px;align-items:flex-start;margin:16px 0;font-size:.93rem;color:var(--soft)}
+    .consent input{margin-top:3px;width:19px;height:19px;accent-color:var(--green-2);flex:none}
+    .consent a{color:var(--green);font-weight:600}
+    .alert{display:none;border-radius:12px;padding:15px 17px;margin-top:18px;font-size:.96rem}
+    .alert.show{display:block}
+    .alert.warn{background:#FBF0E4;border:1px solid #E4C39A;color:#6B3A14}
+    .alert.err{background:#FBE9E4;border:1px solid #E0A794;color:#7A2E18}
+    .alert.ok{background:#E7F0E9;border:1px solid #A9C6B2;color:var(--green)}
+    .alert a{font-weight:700;color:inherit}
+    footer{margin-top:30px;color:var(--soft);font-size:.86rem;text-align:center;line-height:1.7}
+    footer a{color:var(--green);font-weight:600}
+    .portal{margin-top:18px;text-align:center;color:var(--soft);font-size:.93rem}
+    .portal a{color:var(--terra);font-weight:700}
+  </style>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQLJBCM6" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div class="wrap">
+    <header class="top">
+      <img src="/assets/nilo-avatar.jpg" alt="Nilo Estrella">
+      <div>
+        <div class="name">Nilo Estrella</div>
+        <div class="role">Mortgage Broker, Acrisure Mortgage, NMLS ID# 2802165</div>
+      </div>
+    </header>
+
+    <h1>Formulário de aplicação</h1>
+    <p class="sub">Preencha esta aplicação inicial em português. Eu mesmo reviso suas respostas e entro em contato para conversar sobre os próximos passos. Isto não é uma aplicação completa de empréstimo e não constitui compromisso de emprestar.</p>
+
+    <div class="steps-bar" aria-hidden="true">
+      <div class="step-dot-wrap"><div class="step-dot active" id="dot-1">1</div><div class="step-label active" id="lbl-1">Pessoal</div></div>
+      <div class="step-dot-wrap"><div class="step-dot" id="dot-2">2</div><div class="step-label" id="lbl-2">Imóvel</div></div>
+      <div class="step-dot-wrap"><div class="step-dot" id="dot-3">3</div><div class="step-label" id="lbl-3">Financeiro</div></div>
+      <div class="step-dot-wrap"><div class="step-dot" id="dot-4">4</div><div class="step-label" id="lbl-4">Revisão</div></div>
+    </div>
+
+    <form id="app-form" class="card" novalidate>
+      <!-- Campo oculto de origem: separa este link direto no CRM. -->
+      <input type="hidden" name="origem" value="formulario-direto">
+
+      <!-- ETAPA 1 -->
+      <section class="form-step active" id="step-1">
+        <h2 class="step-heading">Informações pessoais</h2>
+        <p class="step-sub">Conte um pouco sobre você para começarmos.</p>
+        <div class="grid2">
+          <div class="group"><label class="lab" for="a-fname">Nome *</label>
+            <input type="text" id="a-fname" name="first_name" autocomplete="given-name" placeholder="Seu nome" data-required="1"></div>
+          <div class="group"><label class="lab" for="a-lname">Sobrenome *</label>
+            <input type="text" id="a-lname" name="last_name" autocomplete="family-name" placeholder="Seu sobrenome" data-required="1"></div>
+          <div class="group"><label class="lab" for="a-email">E-mail *</label>
+            <input type="email" id="a-email" name="email" autocomplete="email" placeholder="voce@email.com" data-required="1" data-type="email"></div>
+          <div class="group"><label class="lab" for="a-phone">Telefone / WhatsApp *</label>
+            <div class="phone-row">
+              <select id="a-phone-country" name="phone_country" aria-label="Código do país">
+                <option value="+1">+1 EUA</option>
+                <option value="+55" selected>+55 Brasil</option>
+                <option value="+351">+351 Portugal</option>
+                <option value="+44">+44 Reino Unido</option>
+                <option value="+34">+34 Espanha</option>
+                <option value="+49">+49 Alemanha</option>
+                <option value="+33">+33 França</option>
+                <option value="+39">+39 Itália</option>
+                <option value="+81">+81 Japão</option>
+                <option value="+61">+61 Austrália</option>
+              </select>
+              <input type="tel" id="a-phone" name="phone" autocomplete="tel" placeholder="Seu número" data-required="1" data-type="phone">
+            </div></div>
+          <div class="group"><label class="lab" for="a-marital">Estado civil</label>
+            <select id="a-marital" name="marital_status">
+              <option value="Casado(a)">Casado(a)</option>
+              <option value="Solteiro(a)">Solteiro(a)</option>
+              <option value="Separado(a)">Separado(a)</option>
+              <option value="União estável">União estável</option>
+            </select></div>
+        </div>
+        <div class="group"><span class="lab">Você vai aplicar com um co-borrower (segundo solicitante)?</span>
+          <div class="radios">
+            <label><input type="radio" name="coborrower" value="Sim"> Sim, com co-borrower</label>
+            <label><input type="radio" name="coborrower" value="Não" checked> Não, só eu</label>
+          </div></div>
+        <div class="nav"><span class="count">Etapa 1 de 4</span>
+          <button class="btn-next" id="next-1" type="button" disabled>Continuar: imóvel</button></div>
+      </section>
+
+      <!-- ETAPA 2 -->
+      <section class="form-step" id="step-2">
+        <h2 class="step-heading">Informações do imóvel</h2>
+        <p class="step-sub">Conte sobre o imóvel e o que você quer fazer.</p>
+        <div class="group"><span class="lab">Objetivo do financiamento *</span>
+          <div class="radios">
+            <label><input type="radio" name="purpose" value="Compra" checked> Compra</label>
+            <label><input type="radio" name="purpose" value="Refinanciamento"> Refinanciamento</label>
+            <label><input type="radio" name="purpose" value="Cash-out"> Cash-out</label>
+          </div></div>
+        <div class="group"><label class="lab" for="a-proptype">Tipo de imóvel</label>
+          <select id="a-proptype" name="property_type">
+            <option value="Casa unifamiliar">Casa unifamiliar</option>
+            <option value="Townhouse / Condomínio">Townhouse / Condomínio</option>
+            <option value="Multifamiliar (2 a 4 unidades)">Multifamiliar (2 a 4 unidades)</option>
+            <option value="Casa manufaturada">Casa manufaturada</option>
+            <option value="Construção nova">Construção nova</option>
+          </select></div>
+        <div class="group"><span class="lab">Uso do imóvel</span>
+          <div class="radios">
+            <label><input type="radio" name="occupancy" value="Moradia principal" checked> Moradia principal</label>
+            <label><input type="radio" name="occupancy" value="Segunda casa"> Segunda casa</label>
+            <label><input type="radio" name="occupancy" value="Investimento"> Investimento</label>
+          </div></div>
+        <div class="grid2">
+          <div class="group"><label class="lab" for="a-price"><span id="a-price-label">Preço de compra (US$) *</span></label>
+            <div class="prefix"><span>$</span><input type="number" id="a-price" name="property_price" min="0" inputmode="numeric" placeholder="400000" data-required="1"></div></div>
+          <div class="group"><label class="lab" for="a-dynfield"><span id="a-dynfield-label">Entrada (US$) *</span></label>
+            <div class="prefix"><span>$</span><input type="number" id="a-dynfield" name="down_payment_or_loan_amount" min="0" inputmode="numeric" placeholder="100000" data-required="1"></div></div>
+          <div class="group" id="a-cashout-group" style="display:none"><label class="lab" for="a-cashout">Valor de cash-out desejado (US$) *</label>
+            <div class="prefix"><span>$</span><input type="number" id="a-cashout" name="cash_out_amount" min="0" inputmode="numeric" placeholder="50000"></div></div>
+          <div class="group"><label class="lab" for="a-addr">Endereço do imóvel, ou cidade e estado se ainda não escolheu</label>
+            <input type="text" id="a-addr" name="property_address" placeholder="Orlando, FL"></div>
+        </div>
+        <div class="nav"><button class="btn-back" type="button" data-back="1">Voltar</button>
+          <span class="count">Etapa 2 de 4</span>
+          <button class="btn-next" id="next-2" type="button" disabled>Continuar: financeiro</button></div>
+      </section>
+
+      <!-- ETAPA 3 -->
+      <section class="form-step" id="step-3">
+        <h2 class="step-heading">Informações financeiras</h2>
+        <p class="step-sub">Isso ajuda a entender quais caminhos fazem sentido para o seu caso.</p>
+        <div class="group"><span class="lab">Situação de trabalho</span>
+          <div class="radios">
+            <label><input type="radio" name="employment" value="Empregado (W2)" checked> Empregado (W2)</label>
+            <label><input type="radio" name="employment" value="Autônomo / empresário"> Autônomo / empresário</label>
+            <label><input type="radio" name="employment" value="Aposentado"> Aposentado</label>
+            <label><input type="radio" name="employment" value="Outro"> Outro</label>
+          </div></div>
+        <div class="grid2">
+          <div class="group"><label class="lab" for="a-income">Renda anual bruta (US$) *</label>
+            <div class="prefix"><span>$</span><input type="number" id="a-income" name="annual_income" min="0" inputmode="numeric" placeholder="120000" data-required="1"></div></div>
+          <div class="group"><label class="lab" for="a-fico">Score de crédito estimado nos EUA *</label>
+            <select id="a-fico" name="credit_score" data-required="1">
+              <option value="">Selecione</option>
+              <option value="760 ou mais">760 ou mais</option>
+              <option value="720 a 759">720 a 759</option>
+              <option value="680 a 719">680 a 719</option>
+              <option value="640 a 679">640 a 679</option>
+              <option value="600 a 639">600 a 639</option>
+              <option value="580 a 599">580 a 599</option>
+              <option value="Abaixo de 580">Abaixo de 580</option>
+              <option value="Não tenho score nos EUA">Não tenho score nos EUA</option>
+              <option value="Não sei">Não sei</option>
+            </select></div>
+          <div class="group"><label class="lab" for="a-debt">Pagamentos mensais de dívidas (US$)</label>
+            <div class="prefix"><span>$</span><input type="number" id="a-debt" name="monthly_debt" min="0" inputmode="numeric" placeholder="800"></div></div>
+          <div class="group"><label class="lab" for="a-jobyr">Tempo no trabalho atual</label>
+            <select id="a-jobyr" name="years_at_job">
+              <option value="Menos de 1 ano">Menos de 1 ano</option>
+              <option value="1 a 2 anos">1 a 2 anos</option>
+              <option value="2 a 5 anos">2 a 5 anos</option>
+              <option value="5 anos ou mais">5 anos ou mais</option>
+            </select></div>
+        </div>
+        <div class="group"><label class="lab" for="a-program">Você tem preferência de tipo de programa?</label>
+          <select id="a-program" name="program_preference">
+            <option value="Quero orientação para escolher">Quero orientação para escolher</option>
+            <option value="Convencional">Convencional</option>
+            <option value="FHA">FHA</option>
+            <option value="VA">VA</option>
+            <option value="Jumbo">Jumbo</option>
+            <option value="Bank Statement">Bank Statement</option>
+            <option value="DSCR (investidor)">DSCR (investidor)</option>
+          </select></div>
+        <div class="group"><span class="lab">Você teve falência ou foreclosure nos últimos 7 anos?</span>
+          <div class="radios">
+            <label><input type="radio" name="bankruptcy_foreclosure" value="Não" checked> Não</label>
+            <label><input type="radio" name="bankruptcy_foreclosure" value="Sim"> Sim</label>
+          </div></div>
+        <div class="group"><label class="lab" for="a-notes">Comentários ou perguntas adicionais</label>
+          <textarea id="a-notes" name="notes" placeholder="Algo mais que eu deva saber?"></textarea></div>
+        <div class="nav"><button class="btn-back" type="button" data-back="2">Voltar</button>
+          <span class="count">Etapa 3 de 4</span>
+          <button class="btn-next" id="next-3" type="button" disabled>Revisar aplicação</button></div>
+      </section>
+
+      <!-- ETAPA 4 -->
+      <section class="form-step" id="step-4">
+        <h2 class="step-heading">Revisar e enviar</h2>
+        <p class="step-sub">Confira suas informações antes de enviar.</p>
+        <div class="review"><h3>Informações pessoais</h3>
+          <div class="rrow"><span class="rl">Nome completo</span><span class="rv" id="rev-name">-</span></div>
+          <div class="rrow"><span class="rl">E-mail</span><span class="rv" id="rev-email">-</span></div>
+          <div class="rrow"><span class="rl">Telefone</span><span class="rv" id="rev-phone">-</span></div>
+          <div class="rrow"><span class="rl">Co-borrower</span><span class="rv" id="rev-co">-</span></div>
+        </div>
+        <div class="review"><h3>Imóvel e financiamento</h3>
+          <div class="rrow"><span class="rl">Objetivo</span><span class="rv" id="rev-purpose">-</span></div>
+          <div class="rrow"><span class="rl">Tipo de imóvel</span><span class="rv" id="rev-proptype">-</span></div>
+          <div class="rrow"><span class="rl" id="rev-price-label">Preço de compra</span><span class="rv" id="rev-price">-</span></div>
+          <div class="rrow"><span class="rl" id="rev-down-label">Entrada</span><span class="rv" id="rev-down">-</span></div>
+          <div class="rrow" id="rev-cashout-row" style="display:none"><span class="rl">Cash-out desejado</span><span class="rv" id="rev-cashout">-</span></div>
+          <div class="rrow"><span class="rl">Endereço</span><span class="rv" id="rev-addr">-</span></div>
+        </div>
+        <div class="review"><h3>Financeiro</h3>
+          <div class="rrow"><span class="rl">Trabalho</span><span class="rv" id="rev-emp">-</span></div>
+          <div class="rrow"><span class="rl">Renda anual</span><span class="rv" id="rev-income">-</span></div>
+          <div class="rrow"><span class="rl">Score estimado</span><span class="rv" id="rev-fico">-</span></div>
+          <div class="rrow"><span class="rl">Programa</span><span class="rv" id="rev-prog">-</span></div>
+        </div>
+        <div class="consent">
+          <input type="checkbox" id="a-consent">
+          <label for="a-consent">Autorizo a Acrisure Mortgage a entrar em contato comigo sobre minha consulta de financiamento. Entendo que isto não é uma aplicação completa de empréstimo e não constitui compromisso de emprestar. Concordo com a <a href="/politica-de-privacidade" target="_blank" rel="noopener">Política de Privacidade</a> e os <a href="/termos-de-uso" target="_blank" rel="noopener">Termos de Uso</a>.</label>
+        </div>
+        <div class="consent">
+          <input type="checkbox" id="a-credit">
+          <label for="a-credit">Autorizo a Acrisure Mortgage a fazer uma consulta leve de crédito (soft inquiry) para fins de pré-qualificação. Isso não afeta meu score de crédito.</label>
+        </div>
+        <div class="alert warn" id="alert-warn" role="alert"></div>
+        <div class="alert err" id="alert-err" role="alert"></div>
+        <div class="alert ok" id="alert-ok" role="status"></div>
+        <div class="nav"><button class="btn-back" type="button" data-back="3">Voltar</button>
+          <span class="count">Etapa 4 de 4</span>
+          <button class="btn-submit" id="submit-btn" type="submit" disabled>Enviar aplicação</button></div>
+      </section>
+    </form>
+
+    <p class="portal">Prefere aplicar direto no portal oficial da Acrisure Mortgage?
+      <a href="https://acrisuremortgage.com/nestrella/" target="_blank" rel="noopener">Aplicar no portal oficial</a></p>
+
+    <footer>
+      Nilo Estrella, Mortgage Broker, NMLS ID# 2802165<br>
+      Acrisure Mortgage, LLC, NMLS ID# 152859, Equal Housing Lender<br>
+      132 W Plant St, Suite 210, Winter Garden, FL 34787<br>
+      <a href="/politica-de-privacidade">Política de Privacidade</a> ·
+      <a href="/termos-de-uso">Termos de Uso</a>
+    </footer>
+  </div>
+
+  <script>
+    /* ============================================================
+       WEBHOOK DO CRM
+       Ponto único de configuração. Cole aqui a URL do webhook do
+       CRM quando ela estiver pronta, entre as aspas, e publique.
+       Enquanto estiver vazio, o formulário NÃO envia nada e avisa
+       a pessoa com honestidade, sem apagar o que foi digitado.
+       O envio é um POST JSON, no mesmo padrão do formulário da
+       análise gratuita, com o campo origem = "formulario-direto".
+       ============================================================ */
+    const WEBHOOK_URL = "";
+
+    const form = document.getElementById("app-form");
+    const $ = id => document.getElementById(id);
+    const val = id => ($(id) ? $(id).value.trim() : "");
+    const radio = name => {
+      const el = form.querySelector('input[name="' + name + '"]:checked');
+      return el ? el.value : "";
+    };
+    const money = v => v ? "US$ " + Number(v).toLocaleString("en-US") : "-";
+    let current = 1;
+
+    function fieldValid(el){
+      const v = el.value.trim();
+      if (el.dataset.required && !v) return false;
+      if (el.dataset.type === "email") return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+      if (el.dataset.type === "phone") return v.replace(/\D/g, "").length >= 8;
+      return true;
+    }
+    function stepValid(step){
+      const sec = $("step-" + step);
+      let ok = true;
+      sec.querySelectorAll("[data-required]").forEach(el => {
+        if (el.offsetParent === null) return;
+        if (!fieldValid(el)) ok = false;
+      });
+      if (step === 2 && radio("purpose") === "Cash-out" && !val("a-cashout")) ok = false;
+      if (step === 4 && !($("a-consent").checked && $("a-credit").checked)) ok = false;
+      return ok;
+    }
+    function refreshButtons(){
+      [1,2,3].forEach(s => { const b = $("next-" + s); if (b) b.disabled = !stepValid(s); });
+      $("submit-btn").disabled = !stepValid(4);
+    }
+    function showStep(step){
+      current = step;
+      [1,2,3,4].forEach(s => {
+        $("step-" + s).classList.toggle("active", s === step);
+        $("dot-" + s).classList.toggle("active", s === step);
+        $("dot-" + s).classList.toggle("done", s < step);
+        $("lbl-" + s).classList.toggle("active", s === step);
+      });
+      if (step === 4) fillReview();
+      refreshButtons();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function updatePurposeFields(){
+      const p = radio("purpose");
+      const isPurchase = p === "Compra";
+      $("a-price-label").textContent = isPurchase ? "Preço de compra (US$) *" : "Valor estimado do imóvel (US$) *";
+      $("a-dynfield-label").textContent = isPurchase ? "Entrada (US$) *" : "Valor do financiamento desejado (US$) *";
+      $("a-cashout-group").style.display = p === "Cash-out" ? "" : "none";
+      refreshButtons();
+    }
+    function fillReview(){
+      const p = radio("purpose"), isPurchase = p === "Compra";
+      $("rev-name").textContent = (val("a-fname") + " " + val("a-lname")).trim() || "-";
+      $("rev-email").textContent = val("a-email") || "-";
+      $("rev-phone").textContent = (val("a-phone-country") + " " + val("a-phone")).trim() || "-";
+      $("rev-co").textContent = radio("coborrower");
+      $("rev-purpose").textContent = p;
+      $("rev-proptype").textContent = val("a-proptype");
+      $("rev-price-label").textContent = isPurchase ? "Preço de compra" : "Valor do imóvel";
+      $("rev-price").textContent = money(val("a-price"));
+      $("rev-down-label").textContent = isPurchase ? "Entrada" : "Financiamento desejado";
+      $("rev-down").textContent = money(val("a-dynfield"));
+      $("rev-cashout-row").style.display = p === "Cash-out" ? "" : "none";
+      $("rev-cashout").textContent = money(val("a-cashout"));
+      $("rev-addr").textContent = val("a-addr") || "-";
+      $("rev-emp").textContent = radio("employment");
+      $("rev-income").textContent = money(val("a-income"));
+      $("rev-fico").textContent = val("a-fico") || "-";
+      $("rev-prog").textContent = val("a-program");
+    }
+    function showAlert(id, html){
+      ["alert-warn","alert-err","alert-ok"].forEach(a => $(a).classList.remove("show"));
+      const el = $(id); el.innerHTML = html; el.classList.add("show");
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    [1,2,3].forEach(s => $("next-" + s).addEventListener("click", () => { if (stepValid(s)) showStep(s + 1); }));
+    form.querySelectorAll("[data-back]").forEach(b => b.addEventListener("click", () => showStep(Number(b.dataset.back))));
+    form.addEventListener("input", refreshButtons);
+    form.addEventListener("change", () => { updatePurposeFields(); refreshButtons(); });
+    updatePurposeFields(); refreshButtons();
+
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      for (let s = 1; s <= 4; s++){
+        if (!stepValid(s)){ showStep(s); return; }
+      }
+      const payload = {
+        timestamp: new Date().toISOString(),
+        language: "pt",
+        page: "aplicacao",
+        origem: "formulario-direto",
+        name: (val("a-fname") + " " + val("a-lname")).trim(),
+        first_name: val("a-fname"),
+        last_name: val("a-lname"),
+        email: val("a-email"),
+        phone_country: val("a-phone-country"),
+        phone: val("a-phone"),
+        whatsapp: val("a-phone-country") + val("a-phone").replace(/\D/g, ""),
+        marital_status: val("a-marital"),
+        coborrower: radio("coborrower"),
+        purpose: radio("purpose"),
+        property_type: val("a-proptype"),
+        occupancy: radio("occupancy"),
+        property_price: val("a-price"),
+        down_payment_or_loan_amount: val("a-dynfield"),
+        cash_out_amount: radio("purpose") === "Cash-out" ? val("a-cashout") : "",
+        property_address: val("a-addr"),
+        employment: radio("employment"),
+        annual_income: val("a-income"),
+        credit_score: val("a-fico"),
+        monthly_debt: val("a-debt"),
+        years_at_job: val("a-jobyr"),
+        program_preference: val("a-program"),
+        bankruptcy_foreclosure: radio("bankruptcy_foreclosure"),
+        notes: val("a-notes"),
+        consent_contact: $("a-consent").checked ? "1" : "0",
+        consent_soft_credit: $("a-credit").checked ? "1" : "0",
+        landing_url: location.href,
+        referrer: document.referrer
+      };
+
+      if (!WEBHOOK_URL){
+        /* Envio ainda não ativado: nada é enviado e nada se perde. */
+        showAlert("alert-warn",
+          "<strong>O envio online deste formulário está sendo ativado.</strong> " +
+          "Suas respostas continuam preenchidas nesta tela, nada foi perdido. " +
+          "Para não esperar, fale comigo agora no WhatsApp: " +
+          '<a href="https://wa.me/19495197902?text=Ol%C3%A1%2C%20preenchi%20o%20formul%C3%A1rio%20de%20aplica%C3%A7%C3%A3o%20no%20site" target="_blank" rel="noopener">+1 (949) 519-7902</a>.');
+        return;
+      }
+
+      const btn = $("submit-btn");
+      btn.disabled = true; btn.textContent = "Enviando...";
+      try {
+        const res = await fetch(WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error("send failed");
+        showAlert("alert-ok", "<strong>Aplicação enviada.</strong> Obrigado. Eu mesmo reviso suas respostas e entro em contato para conversar sobre os próximos passos.");
+        btn.textContent = "Enviado";
+      } catch (err) {
+        btn.disabled = false; btn.textContent = "Enviar aplicação";
+        showAlert("alert-err", "Não foi possível enviar agora. Suas respostas continuam nesta tela. Tente novamente em instantes ou fale comigo no WhatsApp: " +
+          '<a href="https://wa.me/19495197902" target="_blank" rel="noopener">+1 (949) 519-7902</a>.');
+      }
+    });
+  </script>
+</body>
+</html>
