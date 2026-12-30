@@ -115,7 +115,8 @@
       <div class="step-dot-wrap"><div class="step-dot" id="dot-4">4</div><div class="step-label" id="lbl-4">Revisão</div></div>
     </div>
 
-    <form id="app-form" class="card" novalidate>
+    <form id="app-form" class="card" action="https://crm.niloestrella.com.br/api/webhooks/aplicacao" method="POST" novalidate>
+      <input type="text" id="hp-app" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;opacity:0">
       <!-- Campo oculto de origem: separa este link direto no CRM. -->
       <input type="hidden" name="origem" value="formulario-direto">
 
@@ -315,16 +316,6 @@
   </div>
 
   <script>
-    /* ============================================================
-       WEBHOOK DO CRM
-       Ponto único de configuração. Cole aqui a URL do webhook do
-       CRM quando ela estiver pronta, entre as aspas, e publique.
-       Enquanto estiver vazio, o formulário NÃO envia nada e avisa
-       a pessoa com honestidade, sem apagar o que foi digitado.
-       O envio é um POST JSON, no mesmo padrão do formulário da
-       análise gratuita, com o campo origem = "formulario-direto".
-       ============================================================ */
-    const WEBHOOK_URL = "";
 
     const form = document.getElementById("app-form");
     const $ = id => document.getElementById(id);
@@ -333,6 +324,7 @@
       const el = form.querySelector('input[name="' + name + '"]:checked');
       return el ? el.value : "";
     };
+    const gv = id => ($(id) ? $(id).value : "");
     const money = v => v ? "US$ " + Number(v).toLocaleString("en-US") : "-";
     let current = 1;
 
@@ -410,73 +402,91 @@
     form.addEventListener("change", () => { updatePurposeFields(); refreshButtons(); });
     updatePurposeFields(); refreshButtons();
 
-    form.addEventListener("submit", async e => {
-      e.preventDefault();
+function crmUtm() {
+  const p = new URLSearchParams(location.search), o = {};
+  ['gclid','utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(k => { if (p.get(k)) o[k] = p.get(k).slice(0, 200); });
+  return o;
+}
+function crmMeta() {
+  return { page: location.origin + location.pathname, referrer: (document.referrer || '').slice(0, 300) };
+}
+function ck(id) { const el = document.getElementById(id); return !!(el && el.checked); }
+function rd(name) { const el = document.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : ''; }
+async function crmSend(kind, payload) {
+  const res = await fetch('https://crm.niloestrella.com.br/api/webhooks/' + kind, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload), credentials: 'omit'
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) { const e = new Error(data.error || 'erro'); e.status = res.status; throw e; }
+  return data;
+}
+
+    function showToast(msg){
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg; el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 3500);
+    }
+    /* Valores em português desta página mapeados para o mesmo
+       contrato do webhook usado pelo formulário da home. */
+    const CRM_MAP = {
+      purpose: { 'Compra': 'Purchase', 'Refinanciamento': 'Refinance', 'Cash-out': 'Cash-Out Refi' },
+      coborrower: { 'Sim': 'yes', 'Não': 'no' },
+      occupancy: { 'Moradia principal': 'Primary', 'Segunda casa': 'Second Home', 'Investimento': 'Investment' },
+      employment: { 'Empregado (W2)': 'W2 Employee', 'Autônomo / empresário': 'Self-Employed', 'Aposentado': 'Retired', 'Outro': 'Other' },
+      bankruptcy_foreclosure: { 'Sim': 'Yes', 'Não': 'No' }
+    };
+    const mapped = (group, value) => (CRM_MAP[group] && CRM_MAP[group][value]) || value;
+
+    async function submitApp() {
       for (let s = 1; s <= 4; s++){
         if (!stepValid(s)){ showStep(s); return; }
       }
-      const payload = {
-        timestamp: new Date().toISOString(),
-        language: "pt",
-        page: "aplicacao",
-        origem: "formulario-direto",
-        name: (val("a-fname") + " " + val("a-lname")).trim(),
-        first_name: val("a-fname"),
-        last_name: val("a-lname"),
-        email: val("a-email"),
-        phone_country: val("a-phone-country"),
-        phone: val("a-phone"),
-        whatsapp: val("a-phone-country") + val("a-phone").replace(/\D/g, ""),
-        marital_status: val("a-marital"),
-        coborrower: radio("coborrower"),
-        purpose: radio("purpose"),
-        property_type: val("a-proptype"),
-        occupancy: radio("occupancy"),
-        property_price: val("a-price"),
-        down_payment_or_loan_amount: val("a-dynfield"),
-        cash_out_amount: radio("purpose") === "Cash-out" ? val("a-cashout") : "",
-        property_address: val("a-addr"),
-        employment: radio("employment"),
-        annual_income: val("a-income"),
-        credit_score: val("a-fico"),
-        monthly_debt: val("a-debt"),
-        years_at_job: val("a-jobyr"),
-        program_preference: val("a-program"),
-        bankruptcy_foreclosure: radio("bankruptcy_foreclosure"),
-        notes: val("a-notes"),
-        consent_contact: $("a-consent").checked ? "1" : "0",
-        consent_soft_credit: $("a-credit").checked ? "1" : "0",
-        landing_url: location.href,
-        referrer: document.referrer
-      };
-
-      if (!WEBHOOK_URL){
-        /* Envio ainda não ativado: nada é enviado e nada se perde. */
-        showAlert("alert-warn",
-          "<strong>O envio online deste formulário está sendo ativado.</strong> " +
-          "Suas respostas continuam preenchidas nesta tela, nada foi perdido. " +
-          "Para não esperar, fale comigo agora no WhatsApp: " +
-          '<a href="https://wa.me/19495197902?text=Ol%C3%A1%2C%20preenchi%20o%20formul%C3%A1rio%20de%20aplica%C3%A7%C3%A3o%20no%20site" target="_blank" rel="noopener">+1 (949) 519-7902</a>.');
+      if (!ck('a-consent') || !ck('a-credit')) {
+        showToast('Marque as duas autorizações antes de enviar.');
         return;
       }
-
-      const btn = $("submit-btn");
-      btn.disabled = true; btn.textContent = "Enviando...";
+      const btn = document.getElementById('submit-btn');
+      const original = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = 'Enviando...';
+      const purpose = mapped('purpose', radio('purpose'));
+      const payload = {
+        form: 'aplicacao', website: gv('hp-app'), meta: crmMeta(), utm: crmUtm(),
+        origem: 'formulario-direto',
+        first_name: gv('a-fname'), last_name: gv('a-lname'), email: gv('a-email'),
+        phone_country: gv('a-phone-country') || '+1', phone_number: gv('a-phone'),
+        marital_status: gv('a-marital'), coborrower: mapped('coborrower', radio('coborrower')),
+        loan_purpose: purpose, property_type: gv('a-proptype'),
+        occupancy: mapped('occupancy', radio('occupancy')),
+        price: gv('a-price'), down_payment_or_loan: gv('a-dynfield'),
+        cash_out: purpose === 'Cash-Out Refi' ? gv('a-cashout') : '',
+        property_address: gv('a-addr'), employment: mapped('employment', radio('employment')),
+        annual_income: gv('a-income'), credit_score: gv('a-fico'),
+        monthly_debt: gv('a-debt'), years_at_job: gv('a-jobyr'),
+        program: gv('a-program'),
+        bankruptcy_7y: mapped('bankruptcy_foreclosure', radio('bankruptcy_foreclosure')),
+        notes: gv('a-notes'),
+        consent_contact: ck('a-consent'), consent_credit: ck('a-credit')
+      };
       try {
-        const res = await fetch(WEBHOOK_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify(payload)
-        });
-        if (!res.ok) throw new Error("send failed");
+        await crmSend('aplicacao', payload);
         showAlert("alert-ok", "<strong>Aplicação enviada.</strong> Obrigado. Eu mesmo reviso suas respostas e entro em contato para conversar sobre os próximos passos.");
-        btn.textContent = "Enviado";
+        btn.innerHTML = 'Enviado';
       } catch (err) {
-        btn.disabled = false; btn.textContent = "Enviar aplicação";
+        console.error('Submission error:', err.status, err.message);
+        showToast('Ocorreu um erro. Tente novamente mais tarde.');
         showAlert("alert-err", "Não foi possível enviar agora. Suas respostas continuam nesta tela. Tente novamente em instantes ou fale comigo no WhatsApp: " +
           '<a href="https://wa.me/19495197902" target="_blank" rel="noopener">+1 (949) 519-7902</a>.');
+        btn.disabled = false;
+        btn.innerHTML = original;
       }
-    });
+    }
+
+    form.addEventListener("submit", e => { e.preventDefault(); submitApp(); });
   </script>
+<style>#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:92vw;background:#1f2937;color:#f9fafb;padding:12px 18px;border-radius:10px;font:500 14px/1.45 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s;z-index:9999}#toast.show{opacity:1}</style>
+<div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

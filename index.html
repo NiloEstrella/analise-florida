@@ -2175,7 +2175,8 @@ select.form-select,select{background-repeat:no-repeat !important; background-pos
         </div>
       </div>
 
-      <form id="app-form" class="app-form-card" action="https://formspree.io/f/mbdbrrlp" method="POST">
+      <form id="app-form" class="app-form-card" action="https://crm.niloestrella.com.br/api/webhooks/aplicacao" method="POST">
+        <input type="text" id="hp-app" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;opacity:0">
 
         <!-- ════════════════ STEP 1 ════════════════ -->
         <div class="form-step active" id="step-1">
@@ -2543,8 +2544,9 @@ select.form-select,select{background-repeat:no-repeat !important; background-pos
         </div>
       </div>
 
-      <!-- FORMULÁRIO (Mantenha como está ou ajuste o ID/Action se for usar Formspree aqui também) -->
-      <form id="contact-form" class="contact-form-card fade-up" action="https://formspree.io/f/mbdbrrlp" method="POST">
+      <!-- FORMULÁRIO DE CONTATO (envia ao CRM via webhook) -->
+      <form id="contact-form" class="contact-form-card fade-up" action="https://crm.niloestrella.com.br/api/webhooks/contato" method="POST">
+        <input type="text" id="hp-contact" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;opacity:0">
         <h3>Send Us a Message</h3>
         <div class="form-grid-2" style="margin-bottom:1.2rem;">
           <div class="form-group"><label class="form-label">First Name</label><input type="text" name="First Name" class="form-input" id="c-fname" placeholder="First Name" required></div>
@@ -2577,6 +2579,7 @@ select.form-select,select{background-repeat:no-repeat !important; background-pos
           </select>
         </div>
         <div class="form-group" style="margin-top:1.2rem;"><label class="form-label">Message</label><textarea name="Message" class="form-textarea" id="c-msg" placeholder="Tell us more about what you need…"></textarea></div>
+        <div class="consent-row" style="margin-top:1rem"><input type="checkbox" id="c-consent"><label for="c-consent">I agree that Team Estrella / Acrisure Mortgage may contact me about my request. You can opt out at any time. Read our <a href="https://www.niloestrella.com.br/politica-de-privacidade" target="_blank" rel="noopener">Privacy Policy</a>.</label></div>
         <button type="submit" class="btn-primary" style="width:100%;justify-content:center;margin-top:1rem" onclick="sendContact(event)">Send Message</button>
       </form>
     </div>
@@ -3032,6 +3035,8 @@ const I18N_DICT = {
   "Please check both consent boxes before submitting.": "Marque as duas autorizações antes de enviar.",
   "An error occurred. Please try again later.": "Ocorreu um erro. Tente novamente mais tarde.",
   "Please fill in your name and email.": "Preencha o seu nome e o seu e-mail.",
+  "Please accept the contact consent to send your message.": "Aceite o consentimento de contato para enviar sua mensagem.",
+  "I agree that Team Estrella / Acrisure Mortgage may contact me about my request. You can opt out at any time. Read our": "Concordo que a Team Estrella / Acrisure Mortgage entre em contato comigo sobre minha solicitação. Posso cancelar a qualquer momento. Leia nossa",
   "✓ Message sent! We'll be in touch shortly.": "✓ Mensagem enviada! Em breve entraremos em contato.",
   "Language": "Idioma",
   "Conventional 30-Year": "Convencional 30 anos",
@@ -3401,6 +3406,8 @@ const I18N_DICT = {
   "Please check both consent boxes before submitting.": "Marca las dos autorizaciones antes de enviar.",
   "An error occurred. Please try again later.": "Ocurrió un error. Intenta de nuevo más tarde.",
   "Please fill in your name and email.": "Completa tu nombre y tu correo electrónico.",
+  "Please accept the contact consent to send your message.": "Acepta el consentimiento de contacto para enviar tu mensaje.",
+  "I agree that Team Estrella / Acrisure Mortgage may contact me about my request. You can opt out at any time. Read our": "Acepto que Team Estrella / Acrisure Mortgage me contacte sobre mi solicitud. Puedo cancelar en cualquier momento. Lee nuestra",
   "✓ Message sent! We'll be in touch shortly.": "✓ ¡Mensaje enviado! Te contactaremos pronto.",
   "Language": "Idioma",
   "Conventional 30-Year": "Convencional a 30 años",
@@ -4253,79 +4260,60 @@ function populateReview() {
 }
 
 /* ── Submit ── */
+function crmUtm() {
+  const p = new URLSearchParams(location.search), o = {};
+  ['gclid','utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(k => { if (p.get(k)) o[k] = p.get(k).slice(0, 200); });
+  return o;
+}
+function crmMeta() {
+  return { page: location.origin + location.pathname, referrer: (document.referrer || '').slice(0, 300) };
+}
+function ck(id) { const el = document.getElementById(id); return !!(el && el.checked); }
+function rd(name) { const el = document.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : ''; }
+async function crmSend(kind, payload) {
+  const res = await fetch('https://crm.niloestrella.com.br/api/webhooks/' + kind, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload), credentials: 'omit'
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) { const e = new Error(data.error || 'erro'); e.status = res.status; throw e; }
+  return data;
+}
+
 async function submitApp() {
   if (!validateStep(4)) {
     showToast(t('Please check both consent boxes before submitting.'));
     return;
   }
-
-  const form = document.getElementById('app-form');
-  const submitBtn = document.getElementById('submit-btn');
-  const originalBtnText = submitBtn.innerHTML;
-  
-  // Desabilita o botão e mostra "enviando"
-  submitBtn.disabled = true;
-  submitBtn.innerHTML = t('Submitting...');
-
-  // Coleta todos os dados do formulário
-  const formData = new FormData();
-  const fields = {
-    'First Name': gv('a-fname'),
-    'Last Name': gv('a-lname'),
-    'Email': gv('a-email'),
-    'Phone': getFullPhone('a'),
-    'Marital Status': gv('a-marital'),
-    'Co-Borrower': document.querySelector('input[name="coborrower"]:checked').value,
-    'Loan Purpose': document.querySelector('input[name="purpose"]:checked').value,
-    'Property Type': gv('a-proptype'),
-    'Occupancy': document.querySelector('input[name="occ"]:checked').value,
-    'Property Value/Price': gv('a-price'),
-    'Down Payment / Loan Amount': gv('a-dynfield'),
-    'Cash-Out Amount': gv('a-cashout'),
-    'Property Address': gv('a-addr'),
-    'Employment Status': document.querySelector('input[name="emp"]:checked').value,
-    'Annual Income': gv('a-income'),
-    'Credit Score': gv('a-fico'),
-    'Monthly Debt': gv('a-debt'),
-    'Years at Job': gv('a-jobyr'),
-    'Preferred Program': gv('a-program'),
-    'Bankruptcy/Foreclosure': document.querySelector('input[name="bk"]:checked').value,
-    'Notes': gv('a-notes'),
-    'Consent to Contact': document.getElementById('a-consent').checked ? 'Yes' : 'No',
-    'Consent to Credit Check': document.getElementById('a-credit').checked ? 'Yes' : 'No'
+  const btn = document.getElementById('submit-btn');
+  const original = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = t('Submitting...');
+  const purpose = rd('purpose');
+  const payload = {
+    form: 'aplicacao', website: gv('hp-app'), meta: crmMeta(), utm: crmUtm(),
+    first_name: gv('a-fname'), last_name: gv('a-lname'), email: gv('a-email'),
+    phone_country: gv('a-phone-country') || '+1', phone_number: gv('a-phone'),
+    marital_status: gv('a-marital'), coborrower: rd('coborrower'),
+    loan_purpose: purpose, property_type: gv('a-proptype'), occupancy: rd('occ'),
+    price: gv('a-price'), down_payment_or_loan: gv('a-dynfield'),
+    cash_out: purpose === 'Cash-Out Refi' ? gv('a-cashout') : '',
+    property_address: gv('a-addr'), employment: rd('emp'), annual_income: gv('a-income'),
+    credit_score: gv('a-fico'), monthly_debt: gv('a-debt'), years_at_job: gv('a-jobyr'),
+    program: gv('a-program'), bankruptcy_7y: rd('bk'), notes: gv('a-notes'),
+    consent_contact: ck('a-consent'), consent_credit: ck('a-credit')
   };
-
-  // Adiciona os campos ao FormData
-  for (const key in fields) {
-    if (fields[key]) { // só envia se tiver valor
-      formData.append(key, fields[key]);
-    }
-  }
-
   try {
-    const response = await fetch(form.action, {
-      method: 'POST',
-      body: formData,
-      headers: {
-        'Accept': 'application/json'
-      }
-    });
-  
-    if (response.ok) {
-      // SUCESSO!
-      document.getElementById('step-4').classList.remove('active');
-      document.getElementById('step-success').classList.add('active');
-      updateStepBar(5);
-      window.scrollTo({ top: document.getElementById('application').offsetTop - 80, behavior: 'smooth' });
-    } else {
-      // ERRO
-      throw new Error('Form submission failed.');
-    }
-  } catch (error) {
-    console.error('Submission error:', error);
+    await crmSend('aplicacao', payload);
+    document.getElementById('step-4').classList.remove('active');
+    document.getElementById('step-success').classList.add('active');
+    updateStepBar(5);
+    window.scrollTo({ top: document.getElementById('application').offsetTop - 80, behavior: 'smooth' });
+  } catch (err) {
+    console.error('Submission error:', err.status, err.message);
     showToast(t('An error occurred. Please try again later.'));
-    submitBtn.disabled = false;
-    submitBtn.innerHTML = originalBtnText;
+    btn.disabled = false;
+    btn.innerHTML = original;
   }
 }
 
@@ -4340,27 +4328,43 @@ document.addEventListener('DOMContentLoaded', function () {
 
   const contactForm = document.getElementById('contact-form');
   if (contactForm) {
-    contactForm.addEventListener('submit', function() {
-      const cPhone = document.getElementById('c-phone');
-      if (cPhone && cPhone.value.trim()) {
-        cPhone.value = getFullPhone('c');
-      }
+    contactForm.addEventListener('submit', function(e) { sendContact(e); });
+  }
+  const appForm = document.getElementById('app-form');
+  if (appForm) {
+    appForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (currentStep < 4) nextStep(currentStep + 1); else submitApp();
     });
   }
 });
 
-function sendContact(e) {
+async function sendContact(e) {
   if (e && e.preventDefault) e.preventDefault();
-  const fname = gv('c-fname') || gv('c-name');
-  const lname = gv('c-lname');
-  const email = gv('c-cemail');
-  if (!fname || !email) { showToast(t('Please fill in your name and email.')); return; }
-  showToast(t("✓ Message sent! We'll be in touch shortly."));
-  ['c-fname','c-lname','c-name','c-phone','c-cemail','c-msg'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
-  const cCountry = document.getElementById('c-phone-country');
-  const cTrigger = document.getElementById('c-trigger-code');
-  if (cCountry) cCountry.value = '+1';
-  if (cTrigger) cTrigger.textContent = '+1';
+  if (!gv('c-fname') || !gv('c-cemail')) { showToast(t('Please fill in your name and email.')); return; }
+  if (!ck('c-consent')) { showToast(t('Please accept the contact consent to send your message.')); return; }
+  const btn = (e && e.currentTarget && e.currentTarget.tagName === 'BUTTON')
+    ? e.currentTarget
+    : document.querySelector('#contact-form button[type="submit"]');
+  if (btn) btn.disabled = true;
+  try {
+    await crmSend('contato', {
+      form: 'contato', website: gv('hp-contact'), meta: crmMeta(), utm: crmUtm(),
+      first_name: gv('c-fname'), last_name: gv('c-lname'), email: gv('c-cemail'),
+      phone_country: gv('c-phone-country') || '+1', phone_number: gv('c-phone'),
+      topic: gv('c-topic'), message: gv('c-msg'), consent_contact: ck('c-consent')
+    });
+    showToast(t("✓ Message sent! We'll be in touch shortly."));
+    ['c-fname', 'c-lname', 'c-cemail', 'c-phone', 'c-msg'].forEach(id => {
+      const el = document.getElementById(id); if (el) el.value = '';
+    });
+    document.getElementById('c-consent').checked = false;
+  } catch (err) {
+    console.error('Contact error:', err.status, err.message);
+    showToast(t('An error occurred. Please try again later.'));
+  } finally {
+    if (btn) btn.disabled = false;
+  }
 }
 
 /* ════════════════════════════════════════════════════
@@ -5192,5 +5196,7 @@ table td{color:#4A5A52 !important;background:#FFFDF8 !important}
 .faq details p,details p,.faq-answer{color:#4A5A52 !important}
 </style>
 <style>/* Contraste final 2026-12-22 */.contact-form-card h3{color:#14342B !important}.showcase-tag-float{color:#E0A583 !important}</style>
+<style>#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:92vw;background:#1f2937;color:#f9fafb;padding:12px 18px;border-radius:10px;font:500 14px/1.45 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s;z-index:9999}#toast.show{opacity:1}</style>
+<div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
