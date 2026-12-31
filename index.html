@@ -1505,6 +1505,68 @@ select.form-select,select{background-repeat:no-repeat !important; background-pos
 #programs .program-face-front .prog-title{margin:1.15rem 1.4rem 0}
 #programs .program-front-desc{display:block;margin:.55rem 1.5rem 0;color:var(--ink-dim);font-size:.9rem;line-height:1.55;text-align:center}
 #programs .program-face-front .program-card-hint{margin-top:auto;padding:0 1.4rem 1.35rem}
+
+/* Cards de programas: verso na identidade clara 2026-12-31 */
+#programs .program-face{border-color:var(--line)}
+#programs .program-face-back{
+  background:#14342B;
+  border-color:#14342B;
+  box-shadow:0 24px 55px rgba(20,52,43,.28), inset 0 3px 0 #B85C38;
+}
+#programs .program-face-back .prog-desc{
+  margin:.35rem 0 1rem;
+  color:#FAF6EF !important;
+  font-family:var(--font-h);
+  font-size:1.06rem;
+  font-weight:600;
+  line-height:1.45;
+  text-align:left;
+}
+#programs .program-face-back .prog-features{gap:.55rem}
+#programs .program-face-back .prog-features li{
+  color:#E9E2D0 !important;
+  font-size:.86rem;
+  line-height:1.5;
+}
+#programs .program-face-back .prog-features li::before{
+  border-color:#E0A583;
+  background:transparent;
+  box-shadow:none;
+}
+#programs .program-face-back .program-card-hint{
+  margin-top:auto;
+  color:#E0A583 !important;
+}
+#programs .prog-card-cta{background:#9A4A2C; color:#FFFDF8}
+#programs .prog-card-cta:hover{background:#7A3B22; box-shadow:0 12px 28px rgba(20,52,43,.35)}
+#programs .program-ring-item.is-active .program-face-front{
+  border-color:var(--gold);
+  box-shadow:0 24px 55px rgba(20,52,43,.18), 0 0 0 1px rgba(184,92,56,.35);
+}
+#programs .program-ring-item.is-active .program-face-back{border-color:#14342B}
+#programs .program-ring-item.program-card-targeted .program-face{border-color:var(--gold) !important}
+#programs .program-flip:focus-visible .program-face{outline-color:var(--gold)}
+#programs .program-carousel-arrow{
+  border-color:var(--line);
+  color:var(--ink);
+  background:#FFFDF8;
+  backdrop-filter:none;
+}
+#programs .program-carousel-arrow:hover{
+  color:var(--gold2);
+  border-color:var(--gold);
+  background:#F3EBDC;
+  box-shadow:0 10px 24px rgba(20,52,43,.14);
+}
+#programs .program-carousel-arrow:focus-visible,
+#programs .program-carousel-dot:focus-visible{outline-color:var(--gold)}
+#programs .program-carousel-dot{background:#DDD2BE}
+#programs .program-carousel-dot:hover{background:#E0A583}
+#programs .program-carousel-dot.is-current{background:var(--gold); box-shadow:none}
+@media(max-width:640px){
+  #programs .program-face-back .prog-desc{font-size:1rem}
+  #programs .program-face-back .prog-features li{font-size:.82rem}
+}
 </style>
 </head>
 <body>
