@@ -473,9 +473,11 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bor
 .calc-apply-btn{margin-top:.4rem}
 
 /* ══════════════════ APPLICATION (multi-step) ══════════════════ */
-.steps-bar{display:flex; justify-content:space-between; max-width:680px; margin:0 auto 2.4rem; position:relative}
-.steps-bar::before{content:""; position:absolute; top:18px; left:6%; right:6%; height:2px;
-  background:linear-gradient(90deg,var(--gold) 0%, var(--gold) 25%, rgba(255,255,255,.12) 25%); z-index:0}
+.steps-bar{display:flex; justify-content:space-between; max-width:680px; margin:0 auto 2.4rem; position:relative; --step-progress:0}
+.steps-bar::before{content:""; position:absolute; top:18px; left:12.5%; right:12.5%; height:3px; border-radius:99px;
+  background:rgba(20,52,43,.14); z-index:0}
+.steps-bar::after{content:""; position:absolute; top:18px; left:12.5%; width:calc(75% * var(--step-progress) / 100); height:3px; border-radius:99px;
+  background:var(--gold); z-index:0; transition:width .55s cubic-bezier(0.22,1,0.36,1)}
 .step-dot-wrap{flex:1; display:flex; flex-direction:column; align-items:center; gap:.5rem; position:relative; z-index:1}
 .step-dot{width:38px;height:38px;border-radius:50%; display:grid; place-items:center; font-weight:700;
   background:var(--navy3); border:2px solid var(--line); color:var(--ink-faint); transition:.3s}
@@ -2418,7 +2420,7 @@ select.form-select,select{background-repeat:no-repeat !important; background-pos
           </div>
           <div class="consent-row">
             <input type="checkbox" id="a-credit" onchange="validateStep(4)">
-            <label for="a-credit">I authorize Acrisure Mortgage to pull a soft credit inquiry for pre-qualification purposes. This will not affect my credit score.</label>
+            <label for="a-credit">I authorize Acrisure Mortgage to review the credit information I provided in this form for initial pre-qualification purposes. I understand that no credit inquiry will be made at this stage and that any future credit inquiry will require my specific authorization.</label>
           </div>
 
           <div class="form-nav">
@@ -2952,7 +2954,7 @@ const I18N_DICT = {
   "Privacy Policy": "Política de Privacidade",
   "and": "e os",
   "Terms of Service": "Termos de Serviço",
-  "I authorize Acrisure Mortgage to pull a soft credit inquiry for pre-qualification purposes. This will not affect my credit score.": "Autorizo a Acrisure Mortgage a realizar uma consulta de crédito soft para fins de pré-qualificação. Isso não afetará o meu score de crédito.",
+  "I authorize Acrisure Mortgage to review the credit information I provided in this form for initial pre-qualification purposes. I understand that no credit inquiry will be made at this stage and that any future credit inquiry will require my specific authorization.": "Autorizo a Acrisure Mortgage a analisar as informações de crédito que informei neste formulário para fins de pré-qualificação inicial. Entendo que nenhuma consulta ao meu crédito será feita nesta etapa e que qualquer consulta futura dependerá de autorização específica minha.",
   "Step 4 of 4": "Etapa 4 de 4",
   "Submit Application ✓": "Enviar aplicação ✓",
   "Application Submitted!": "Aplicação enviada!",
@@ -3323,7 +3325,7 @@ const I18N_DICT = {
   "Privacy Policy": "Política de Privacidad",
   "and": "y los",
   "Terms of Service": "Términos de Servicio",
-  "I authorize Acrisure Mortgage to pull a soft credit inquiry for pre-qualification purposes. This will not affect my credit score.": "Autorizo a Acrisure Mortgage a realizar una consulta de crédito soft con fines de precalificación. Esto no afectará mi puntaje de crédito.",
+  "I authorize Acrisure Mortgage to review the credit information I provided in this form for initial pre-qualification purposes. I understand that no credit inquiry will be made at this stage and that any future credit inquiry will require my specific authorization.": "Autorizo a Acrisure Mortgage a analizar la información de crédito que proporcioné en este formulario con fines de precalificación inicial. Entiendo que en esta etapa no se realizará ninguna consulta a mi crédito y que cualquier consulta futura requerirá mi autorización específica.",
   "Step 4 of 4": "Paso 4 de 4",
   "Submit Application ✓": "Enviar solicitud ✓",
   "Application Submitted!": "¡Solicitud enviada!",
@@ -4167,6 +4169,8 @@ function updateLoanPurposeFields() {
 
 /* ── Barra de Steps (mantida) ── */
 function updateStepBar(step) {
+  const bar = document.getElementById('steps-bar');
+  if (bar) bar.style.setProperty('--step-progress', Math.min(100, Math.max(0, (step - 1) / 3 * 100)));
   for (let i = 1; i <= 4; i++) {
     const dot = document.getElementById('dot-' + i);
     const lbl = document.getElementById('lbl-' + i);
