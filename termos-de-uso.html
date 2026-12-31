@@ -16,15 +16,15 @@
   --navy2: #0a1424;
   --navy3: #0f1c31;
   --navy4: #14243f;
-  --gold: #c9993a;
-  --gold2: #e7b95c;
-  --gold3: #f6e3b8;
+  --gold: #B85C38;
+  --gold2: #9A4A2C;
+  --gold3: #F3EBDC;
   --teal: #4fd1c5;
   --ink: #eef2f8;
   --ink-dim: #9fb0c8;
   --ink-faint: #6c7d99;
   --line: rgba(255, 255, 255, .09);
-  --line-gold: rgba(201, 153, 58, .28);
+  --line-gold: rgba(184, 92, 56, .28);
   --glass: rgba(255, 255, 255, .045);
   --card-bg: rgba(15, 28, 49, .75);
   --font-h: 'Sora', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -51,7 +51,7 @@ body {
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(1000px 700px at 85% -10%, rgba(201, 153, 58, .12), transparent 60%),
+    radial-gradient(1000px 700px at 85% -10%, rgba(184, 92, 56, .12), transparent 60%),
     radial-gradient(900px 700px at -5% 20%, rgba(52, 92, 170, .22), transparent 60%),
     radial-gradient(1100px 800px at 50% 110%, rgba(20, 36, 63, .35), transparent 70%),
     linear-gradient(180deg, #070f1d 0%, #0a1424 50%, #081120 100%);
@@ -83,7 +83,7 @@ body {
 .logo-img {
   height: 46px;
   width: auto;
-  filter: drop-shadow(0 3px 12px rgba(201, 153, 58, .22));
+  filter: none;
 }
 .logo-text {
   display: flex;
@@ -112,7 +112,7 @@ body {
   gap: .5rem;
   padding: .6rem 1.1rem;
   background: rgba(255, 255, 255, .06);
-  border: 1px solid rgba(201, 153, 58, .35);
+  border: 1px solid rgba(184, 92, 56, .35);
   border-radius: 12px;
   color: var(--ink);
   font-size: .88rem;
@@ -121,7 +121,7 @@ body {
   transition: .2s;
 }
 .btn-back:hover {
-  background: rgba(201, 153, 58, .14);
+  background: rgba(184, 92, 56, .14);
   border-color: var(--gold2);
   color: #fff;
   transform: translateX(-2px);
@@ -138,11 +138,11 @@ body {
   border-radius: 12px;
   text-decoration: none;
   transition: .22s;
-  box-shadow: 0 4px 18px rgba(201, 153, 58, .25);
+  box-shadow: 0 4px 18px rgba(184, 92, 56, .25);
 }
 .btn-contact:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(201, 153, 58, .38);
+  box-shadow: 0 8px 24px rgba(184, 92, 56, .38);
 }
 
 /* Layout do Conteúdo */
@@ -175,8 +175,8 @@ body {
   display: inline-flex;
   align-items: center;
   gap: .4rem;
-  background: rgba(201, 153, 58, .12);
-  border: 1px solid rgba(201, 153, 58, .3);
+  background: rgba(184, 92, 56, .12);
+  border: 1px solid rgba(184, 92, 56, .3);
   color: var(--gold2);
   font-size: .76rem;
   font-weight: 700;
@@ -336,8 +336,8 @@ body {
   line-height: 1.65;
 }
 .callout-gold {
-  background: rgba(201, 153, 58, .09);
-  border: 1px solid rgba(201, 153, 58, .35);
+  background: rgba(184, 92, 56, .09);
+  border: 1px solid rgba(184, 92, 56, .35);
   color: var(--ink);
 }
 .callout-gold strong {
@@ -445,8 +445,8 @@ footer {
   --bg:#FAF6EF; --bg-2:#F3EBDC; --bg-3:#EFE6D4;
   --navy:#FAF6EF; --navy2:#F3EBDC; --navy3:#FFFDF8; --navy4:#EFE6D4;
   --paper:#FFFDF8; --paper-line:#DDD2BE; --card:#FFFDF8;
-  --ink:#14342B; --ink-soft:#4A5A52; --ink-dim:#4A5A52; --ink-faint:#6B7A70;
-  --muted:#6B7A70; --line:#DDD2BE;
+  --ink:#14342B; --ink-soft:#4A5A52; --ink-dim:#4A5A52; --ink-faint:#4A5A52;
+  --muted:#4A5A52; --line:#DDD2BE;
   --gold:#B85C38; --gold-2:#9A4A2C; --gold2:#9A4A2C; --gold3:#7A3B22;
   --teal:#52796F;
   --font-display:'Fraunces',Georgia,serif;
@@ -462,7 +462,7 @@ header,.site-header,.topbar{background:rgba(250,246,239,.96) !important; border-
 footer,.site-footer{background:#14342B !important; color:#E9E2D0}
 footer p,footer li,footer a{color:rgba(233,226,208,.8)}
 footer h2,footer h3,footer h4{color:#E0A583}
-.btn,.cta,.button,a.btn{background:#B85C38 !important; color:#FFFDF8 !important; border-radius:4px}
+.btn,.cta,.button,a.btn{background:#9A4A2C !important; color:#FFFDF8 !important; border-radius:4px}
 .card,.faq-item,.program-card{background:#FFFDF8; border:1px solid #DDD2BE}
 input,select,textarea{background:#FFFFFF !important; color:#14342B !important; border:1px solid #DDD2BE !important}
 ::selection{background:rgba(184,92,56,.25)}
@@ -472,7 +472,7 @@ body p,body li{color:#4A5A52 !important}
 body h1,body h2,body h3,body h4{color:#14342B !important}
 footer p,footer li,footer a,.site-footer p,.site-footer li,.site-footer a{color:rgba(233,226,208,.82) !important}
 footer h2,footer h3,footer h4,.site-footer h2,.site-footer h3,.site-footer h4{color:#E0A583 !important}
-header img,.site-header img,.brand img,.logo img{filter:brightness(0) sepia(1) saturate(2.2) hue-rotate(95deg) brightness(.32)}
+header img,.site-header img,.brand img,.logo img{filter:none}
 footer img,.site-footer img{filter:none}
 .brand-name,.brand-text,.logo-text,.site-title{color:#14342B !important}
 .lead,.hero-sub,.subtitle,.intro{color:#4A5A52 !important}
@@ -487,7 +487,7 @@ footer strong{color:#FAF6EF}
 <!-- NAV -->
 <nav id="navbar">
   <a class="logo" href="https://www.acrisuremortgage.com/nestrella">
-    <img class="logo-img" src="assets/acrisure-logo-white.png" alt="Acrisure Mortgage">
+    <img class="logo-img" src="assets/acrisure-logo-black.png" alt="Acrisure Mortgage">
     <span class="logo-text">Acrisure Mortgage<span class="logo-sub">Team Estrella</span></span>
   </a>
   <div class="nav-actions">
@@ -599,7 +599,7 @@ footer strong{color:#FAF6EF}
   <!-- SEÇÃO 4 -->
   <section class="policy-section" id="sec-4">
     <h2><span class="sec-num">4.</span> Reclamações de Violação de Direitos Autorais (DMCA)</h2>
-    <p>Se você acredita, de boa-fé, que algum material presente no Site infringe seus direitos autorais, poderá enviar uma notificação de alegada infração em conformidade com o <strong>Título 17, Código dos Estados Unidos, Seção 512(c)(2)</strong> (sob os termos do <em>Digital Millennium Copyright Act — DMCA</em>) ao nosso agente designado. A notificação deverá conter obrigatoriamente:</p>
+    <p>Se você acredita, de boa-fé, que algum material presente no Site infringe seus direitos autorais, poderá enviar uma notificação de alegada infração em conformidade com o <strong>Título 17, Código dos Estados Unidos, Seção 512(c)(2)</strong> (sob os termos do <em>Digital Millennium Copyright Act (DMCA)</em>) ao nosso agente designado. A notificação deverá conter obrigatoriamente:</p>
     <ol>
       <li>Assinatura física ou eletrônica de pessoa autorizada a agir em nome do titular do direito autoral exclusivo;</li>
       <li>Descrição pormenorizada da obra protegida que se alega ter sido infringida;</li>
@@ -640,7 +640,7 @@ footer strong{color:#FAF6EF}
   <!-- SEÇÃO 6 -->
   <section class="policy-section" id="sec-6">
     <h2><span class="sec-num">6.</span> Limitação de Responsabilidade</h2>
-    <p>Na máxima extensão permitida pela legislação aplicável, em nenhuma circunstância o Team Estrella, Nilo Estrella, a Acrisure Mortgage, LLC, suas subsidiárias, afiliadas, executivos, colaboradores ou parceiros comerciais serão responsabilizados por quaisquer danos diretos, indiretos, incidentais, especiais, punitivos ou consequenciais — incluindo, sem limitação, lucros cessantes, perda de economias previstas, interrupção de negócios, perda de negócios imobiliários ou perda de dados — decorrentes de ou relacionados a:</p>
+    <p>Na máxima extensão permitida pela legislação aplicável, em nenhuma circunstância o Team Estrella, Nilo Estrella, a Acrisure Mortgage, LLC, suas subsidiárias, afiliadas, executivos, colaboradores ou parceiros comerciais serão responsabilizados por quaisquer danos diretos, indiretos, incidentais, especiais, punitivos ou consequenciais, incluindo, sem limitação, lucros cessantes, perda de economias previstas, interrupção de negócios, perda de negócios imobiliários ou perda de dados, decorrentes de ou relacionados a:</p>
     <ul>
       <li>Uso ou incapacidade de utilizar o Site ou qualquer ferramenta interativa nele contida;</li>
       <li>Decisões financeiras, contratuais ou imobiliárias tomadas com base em estimativas, taxas sugeridas ou textos do Site;</li>
@@ -763,7 +763,7 @@ footer strong{color:#FAF6EF}
     <p>Para o esclarecimento de dúvidas sobre estes Termos de Uso ou para o encaminhamento de notificações legais relativas ao Team Estrella, entre em contato através dos nossos canais formais:</p>
 
     <div class="entity-box" style="margin-top:1.2rem;">
-      <p style="margin-bottom:.5rem;color:#fff;font-weight:700;font-size:1.02rem;">Team Estrella | Nilo Estrella — Mortgage Loan Originator</p>
+      <p style="margin-bottom:.5rem;color:#fff;font-weight:700;font-size:1.02rem;">Team Estrella | Nilo Estrella, Mortgage Loan Originator</p>
       <p style="margin-bottom:.3rem;"><strong>Responsável:</strong> Nilo Estrella de Castro (NMLS #2802165)</p>
       <p style="margin-bottom:.3rem;"><strong>Instituição Credora:</strong> Acrisure Mortgage, LLC (NMLS #152859 · Equal Housing Lender)</p>
       <p style="margin-bottom:.3rem;"><strong>Endereço do Escritório:</strong> 132 W Plant St, Suite 210, Winter Garden, FL 34787, EUA</p>
@@ -826,7 +826,7 @@ footer strong{color:#FAF6EF}
 
 <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a3dcedec2ede1d97',t:'MTc4OTg2NjQwNQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><style>
 /* Identidade clara: camada final */
-:root{--bg:#FAF6EF;--bg-2:#F3EBDC;--gold:#B85C38;--gold-2:#9A4A2C;--ink:#14342B;--ink-soft:#4A5A52;--muted:#6B7A70;--line:#DDD2BE;--font-display:'Fraunces',Georgia,serif;--font-body:'Public Sans',ui-sans-serif,system-ui,sans-serif}
+:root{--bg:#FAF6EF;--bg-2:#F3EBDC;--gold:#B85C38;--gold-2:#9A4A2C;--ink:#14342B;--ink-soft:#4A5A52;--muted:#4A5A52;--line:#DDD2BE;--font-display:'Fraunces',Georgia,serif;--font-body:'Public Sans',ui-sans-serif,system-ui,sans-serif}
 body{background:#FAF6EF !important;color:#14342B;font-family:'Public Sans',ui-sans-serif,system-ui,sans-serif}
 h1,h2,h3{font-family:'Fraunces',Georgia,serif !important;color:#14342B !important}
 header a,nav a{color:#4A5A52 !important}
@@ -847,11 +847,11 @@ table td{color:#4A5A52 !important;background:#FFFDF8 !important}
 .nav-links a{color:#4A5A52 !important}
 .credential-strip,.credential-info,.credential-info span{color:#4A5A52 !important}
 .ehl-text,.hrc-equal-housing,.hrc-equal-housing span{color:#9A4A2C !important}
-.hrc-nmls{color:#6B7A70 !important}
+.hrc-nmls{color:#4A5A52 !important}
 .step-heading,.app-form-card h3,.form-card h3{color:#14342B !important}
-.placeholder{color:#6B7A70 !important}
+.placeholder{color:#4A5A52 !important}
 .program-carousel-arrow,.why-carousel-arrow{color:#14342B !important;background:#FFFDF8 !important;border:1px solid #DDD2BE !important}
-.count,.time{color:#6B7A70 !important}
+.count,.time{color:#4A5A52 !important}
 .toc-box{background:#FFFDF8 !important;border:1px solid #DDD2BE !important}
 .toc-list a{color:#4A5A52 !important}
 .callout{background:#F3EBDC !important;color:#4A5A52 !important;border:1px solid #DDD2BE !important}
@@ -878,7 +878,7 @@ html{background:#FAF6EF !important}
 <style>
 /* Legibilidade total 5 */
 .entity-grid{background:#FFFDF8 !important;border:1px solid #DDD2BE !important}
-.entity-label{color:#6B7A70 !important}
+.entity-label{color:#4A5A52 !important}
 .entity-val{color:#14342B !important}
 </style>
 <style>

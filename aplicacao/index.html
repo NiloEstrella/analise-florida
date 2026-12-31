@@ -73,8 +73,8 @@
     .nav{display:flex;align-items:center;gap:14px;margin-top:24px;flex-wrap:wrap}
     .count{color:var(--soft);font-size:.88rem;margin-right:auto}
     button{font:inherit;cursor:pointer;border-radius:999px;padding:12px 24px;font-weight:700}
-    .btn-next,.btn-submit{background:var(--terra);color:#fff;border:1px solid var(--terra)}
-    .btn-next:hover,.btn-submit:hover{background:var(--terra-hover)}
+    .btn-next,.btn-submit{background:var(--terra-hover);color:#fff;border:1px solid var(--terra-hover)}
+    .btn-next:hover,.btn-submit:hover{background:#7A3B22}
     .btn-next:disabled,.btn-submit:disabled{opacity:.45;cursor:not-allowed}
     .btn-back{background:transparent;color:var(--green);border:1px solid var(--divider)}
     .review{border:1px solid var(--divider);border-radius:12px;padding:16px 18px;margin-bottom:14px;background:var(--sand)}
@@ -94,7 +94,8 @@
     footer{margin-top:30px;color:var(--soft);font-size:.86rem;text-align:center;line-height:1.7}
     footer a{color:var(--green);font-weight:600}
     .portal{margin-top:18px;text-align:center;color:var(--soft);font-size:.93rem}
-    .portal a{color:var(--terra);font-weight:700}
+    .portal a{color:var(--terra-hover);font-weight:700}
+    input::placeholder,textarea::placeholder{color:var(--soft);opacity:1}
   </style>
 </head>
 <body>
@@ -195,11 +196,11 @@
           </div></div>
         <div class="grid2">
           <div class="group"><label class="lab" for="a-price"><span id="a-price-label">Preço de compra (US$) *</span></label>
-            <div class="prefix"><span>$</span><input type="number" id="a-price" name="property_price" min="0" inputmode="numeric" placeholder="400000" data-required="1"></div></div>
+            <div class="prefix"><span>$</span><input type="number" id="a-price" name="property_price" min="0" inputmode="numeric" placeholder="Valor em US$" data-required="1"></div></div>
           <div class="group"><label class="lab" for="a-dynfield"><span id="a-dynfield-label">Entrada (US$) *</span></label>
-            <div class="prefix"><span>$</span><input type="number" id="a-dynfield" name="down_payment_or_loan_amount" min="0" inputmode="numeric" placeholder="100000" data-required="1"></div></div>
+            <div class="prefix"><span>$</span><input type="number" id="a-dynfield" name="down_payment_or_loan_amount" min="0" inputmode="numeric" placeholder="Valor em US$" data-required="1"></div></div>
           <div class="group" id="a-cashout-group" style="display:none"><label class="lab" for="a-cashout">Valor de cash-out desejado (US$) *</label>
-            <div class="prefix"><span>$</span><input type="number" id="a-cashout" name="cash_out_amount" min="0" inputmode="numeric" placeholder="50000"></div></div>
+            <div class="prefix"><span>$</span><input type="number" id="a-cashout" name="cash_out_amount" min="0" inputmode="numeric" placeholder="Valor em US$"></div></div>
           <div class="group"><label class="lab" for="a-addr">Endereço do imóvel, ou cidade e estado se ainda não escolheu</label>
             <input type="text" id="a-addr" name="property_address" placeholder="Orlando, FL"></div>
         </div>
@@ -211,7 +212,7 @@
       <!-- ETAPA 3 -->
       <section class="form-step" id="step-3">
         <h2 class="step-heading">Informações financeiras</h2>
-        <p class="step-sub">Isso ajuda a entender quais caminhos fazem sentido para o seu caso.</p>
+        <p class="step-sub">Isso ajuda a entender quais caminhos vale avaliar para o seu caso, sem promessa de aprovação.</p>
         <div class="group"><span class="lab">Situação de trabalho</span>
           <div class="radios">
             <label><input type="radio" name="employment" value="Empregado (W2)" checked> Empregado (W2)</label>
@@ -221,7 +222,7 @@
           </div></div>
         <div class="grid2">
           <div class="group"><label class="lab" for="a-income">Renda anual bruta (US$) *</label>
-            <div class="prefix"><span>$</span><input type="number" id="a-income" name="annual_income" min="0" inputmode="numeric" placeholder="120000" data-required="1"></div></div>
+            <div class="prefix"><span>$</span><input type="number" id="a-income" name="annual_income" min="0" inputmode="numeric" placeholder="Valor em US$" data-required="1"></div></div>
           <div class="group"><label class="lab" for="a-fico">Score de crédito estimado nos EUA *</label>
             <select id="a-fico" name="credit_score" data-required="1">
               <option value="">Selecione</option>
@@ -236,7 +237,7 @@
               <option value="Não sei">Não sei</option>
             </select></div>
           <div class="group"><label class="lab" for="a-debt">Pagamentos mensais de dívidas (US$)</label>
-            <div class="prefix"><span>$</span><input type="number" id="a-debt" name="monthly_debt" min="0" inputmode="numeric" placeholder="800"></div></div>
+            <div class="prefix"><span>$</span><input type="number" id="a-debt" name="monthly_debt" min="0" inputmode="numeric" placeholder="Valor em US$"></div></div>
           <div class="group"><label class="lab" for="a-jobyr">Tempo no trabalho atual</label>
             <select id="a-jobyr" name="years_at_job">
               <option value="Menos de 1 ano">Menos de 1 ano</option>
